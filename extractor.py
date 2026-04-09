@@ -2,6 +2,8 @@
 import pandas as pd
 import json
 import re
+from openpyxl import load_workbook   # <-- WAJIB ADA DI ATAS
+
 
 def load_mapping():
     with open("database/excell_mapping.json", "r") as f:
@@ -9,8 +11,20 @@ def load_mapping():
 
 
 def extract_excel(file_path, sheet_name, shift, tanggal, shift_head, qc):
+    if not isinstance(file_path, str):
+        file_path.seek(0)
+        temp_path = "temp_uploaded_excel.xlsx"
+        with open(temp_path, "wb") as f:
+            f.write(file_path.read())
+        file_path = temp_path
+        
     mapping = load_mapping()
-    df = pd.read_excel(file_path, sheet_name=sheet_name, header=None)
+    df = pd.read_excel(file_path, sheet_name=sheet_name, header=None, engine="openpyxl")
+
+    # === LOAD EXCEL UNTUK KOMENTAR ===
+    wb = load_workbook(file_path, data_only=True)
+    ws = wb[sheet_name]
+    # =================================
 
     row_start = mapping["row_start"]
     results = []
@@ -28,23 +42,19 @@ def extract_excel(file_path, sheet_name, shift, tanggal, shift_head, qc):
         warna = df.at[row - 1, col_to_idx(columns["warna"])]
         spk = df.at[row - 1, col_to_idx(columns["spk"])]
 
-        # Skip jika SPK kosong
         if pd.isna(spk) or str(spk).strip() == "":
             continue
 
-        # Validasi SPK format
         if not spk_regex.match(str(spk).strip()):
             continue
-
-        
 
         # SHIFT COLUMN
         weight_col = shifts[shift]["weight"]
         ct_col = shifts[shift]["ct"]
         cavity_col = shifts[shift]["cavity"]
         qty_col = shifts[shift]["qty"]
-        pcs_val = df.at[row - 1, col_to_idx(qty_col)]
 
+        pcs_val = df.at[row - 1, col_to_idx(qty_col)]
         weight = df.at[row - 1, col_to_idx(weight_col)]
         ct = df.at[row - 1, col_to_idx(ct_col)]
         cavity = df.at[row - 1, col_to_idx(cavity_col)]
@@ -55,8 +65,6 @@ def extract_excel(file_path, sheet_name, shift, tanggal, shift_head, qc):
             continue
         if skip_validation(pcs_val):
             continue
-        
-        
 
         # ---------------------- DOWNTIME ----------------------
         downtime_list = []
@@ -66,6 +74,7 @@ def extract_excel(file_path, sheet_name, shift, tanggal, shift_head, qc):
 
             if pd.isna(minute) or minute == "" or minute == 0.0 or minute == "0.0":
                 continue
+
             downtime_list.append({
                 "reason": reason.title(),
                 "maintenanceDT": "OTHER",
@@ -75,26 +84,50 @@ def extract_excel(file_path, sheet_name, shift, tanggal, shift_head, qc):
 
         # ---------------------- REJECT ----------------------
         merged = {}
+
         for r in reject_map[shift]:
             reason = r["reason"]
             weight_raw = df.at[row - 1, col_to_idx(r["weight"])]
-            note_text = r["note"]
 
             if pd.isna(weight_raw) or weight_raw == 0:
                 continue
 
             if reason not in merged:
-                merged[reason] = { "reason": reason, "weight": 0.0, "note": "" }
+                merged[reason] = {"reason": reason, "weight": 0.0, "note": ""}
 
-            print(f"weight_raw: {weight_raw} ({type(weight_raw)})")
-            print(f"merged[{reason}]: {merged[reason]['weight']} ({type(merged[reason]['weight'])})")
             merged[reason]["weight"] = weight_raw
 
-            if note_text:
-                if merged[reason]["note"] == "":
-                    merged[reason]["note"] = note_text
+            default_note = r["note"]
+
+            
+            if default_note.upper() == "LAIN-LAIN":
+                cell_address = f"{r['weight']}{row}"
+                comment_obj = ws[cell_address].comment
+
+                if comment_obj:
+                    raw_comment = comment_obj.text.strip()
+
+                    # hapus username "xxxx:"
+                    clean_comment = re.sub(r"^[^:]+:\s*", "", raw_comment).strip()
+
+                    # jika kosong → kotor oli
+                    if clean_comment == "":
+                        final_note = "Kotor Oli"
+                    else:
+                        final_note = clean_comment
                 else:
-                    merged[reason]["note"] += f" + {note_text}"
+                    # tidak ada komentar
+                    final_note = "Kotor Oli"
+
+            else:
+                # Untuk semua selain LAIN-LAIN → pakai note mapping
+                final_note = default_note
+
+            # Tambahkan ke merged
+            if merged[reason]["note"] == "":
+                merged[reason]["note"] = final_note
+            else:
+                merged[reason]["note"] += f" + {final_note}"
 
         reject_list = list(merged.values())
 
@@ -116,28 +149,21 @@ def extract_excel(file_path, sheet_name, shift, tanggal, shift_head, qc):
 
         results.append(record)
 
-    # ---------------- FINAL JSON STRUCT ---------------------
-    shift_code = "Shift 1"
-    if shift == "S1":
-        shift_code = "Shift 1"
-    if shift == "S2":
-        shift_code = "Shift 2"
-    if shift == "S3":
-        shift_code = "Shift 3"
-    output_json = [ 
+    # FINAL JSON
+    shift_code = "Shift 1" if shift == "S1" else "Shift 2" if shift == "S2" else "Shift 3"
+
+    return [
         {
             "tanggal": tanggal,
             "shift": shift_code,
             "shift_head": shift_head,
-            "sheet":sheet_name,
+            "sheet": sheet_name,
             "qc": qc
         },
         {
             "input": results
         }
     ]
-
-    return output_json
 
 
 def col_to_idx(col):
@@ -147,21 +173,16 @@ def col_to_idx(col):
         total = total * 26 + (ord(char) - ord("A") + 1)
     return total - 1
 
+
 def round_ct(ct_value):
     try:
         ct_value = float(ct_value)
     except:
         return ""
+    return int(ct_value + 0.3)
 
-    desimal = ct_value - int(ct_value)
 
-    if desimal >= 0.7:
-        return int(ct_value) + 1
-    else:
-        return int(ct_value)
-    
 def skip_validation(params):
-    if pd.isna(params) or str(params).strip() == "" or str(params).strip() == "0.0" or str(params).strip() == 0.0:
+    if pd.isna(params) or str(params).strip() == "" or str(params).strip() in ["0.0", "0"]:
         return True
     return False
-    

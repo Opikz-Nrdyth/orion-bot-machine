@@ -1,91 +1,12 @@
 [
-  {
-    "qc": "PANJI",
-    "sheet": "7",
-    "shift": "Shift 1",
-    "shift_head": "BAGAS",
-    "tanggal": "2026-04-29"
-  },
-  {
-    "input": [
-      {
-        "cavity": "6",
-        "ct": "16",
-        "downtime": [],
-        "nama_produk": "Handle 5 Kg Polos",
-        "no_mc": "20",
-        "note": "Outstanding Qty (603.0) < Target Pcs (15000)",
-        "pcs": "15000",
-        "reject": [
-          {
-            "note": "LAIN-LAIN",
-            "reason": "TIDAK JADI",
-            "weight": 0.2
-          },
-          {
-            "note": "SAMPLE QC",
-            "reason": "WASTE",
-            "weight": 0.17
-          }
-        ],
-        "spk": "RPI-MMG-2604-00004",
-        "status": "outstanding",
-        "warna": "Putih Cerah",
-        "weight": "5"
-      },
-      {
-        "cavity": "2",
-        "ct": "17",
-        "downtime": [],
-        "nama_produk": "Tutup 1 L No. 12",
-        "no_mc": "127",
-        "note": "Gagal setelah 3x retry | Detail: Input SPK gagal: Message: element click intercepted: Element <span class=\"select2-selection__rendere",
-        "pcs": "0",
-        "reject": [],
-        "spk": "RPI-MMG-2604-00012",
-        "status": "gagal",
-        "warna": "Putih Cerah (PP)",
-        "weight": "17.5"
-      },
-      {
-        "cavity": "1",
-        "ct": "15",
-        "downtime": [],
-        "nama_produk": "Tutup pail 5kg No.36",
-        "no_mc": "128",
-        "note": "Gagal setelah 3x retry | Detail: Input SPK gagal: Message: element click intercepted: Element <span class=\"select2-selection__rendere",
-        "pcs": "1600",
-        "reject": [
-          {
-            "note": "LAIN-LAIN",
-            "reason": "TIDAK JADI",
-            "weight": 0.14
-          },
-          {
-            "note": "SAMPLE QC",
-            "reason": "WASTE",
-            "weight": 0.23
-          }
-        ],
-        "spk": "RPI-MMG-2603-00091",
-        "status": "gagal",
-        "warna": "Putih Cerah",
-        "weight": "48"
-      },
-      {
-        "cavity": "1",
-        "ct": "15",
-        "downtime": [],
-        "nama_produk": "Tutup pail 5kg No.36",
-        "no_mc": "128",
-        "note": "Gagal setelah 3x retry | Detail: Input SPK gagal: Message: element click intercepted: Element <span class=\"select2-selection__rendere",
-        "pcs": "200",
-        "reject": [],
-        "spk": "RPI-MMG-2604-00013",
-        "status": "gagal",
-        "warna": "Putih Cerah",
-        "weight": "48"
-      }
-    ]
-  }
+    {
+        "qc": "",
+        "sheet": "",
+        "shift": "",
+        "shift_head": "",
+        "tanggal": ""
+    },
+    {
+        "input": []
+    }
 ]
