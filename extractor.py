@@ -4,7 +4,7 @@ import json
 import re
 
 def load_mapping():
-    with open("excell_mapping.json", "r") as f:
+    with open("database/excell_mapping.json", "r") as f:
         return json.load(f)
 
 

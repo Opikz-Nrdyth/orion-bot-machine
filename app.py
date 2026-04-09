@@ -64,10 +64,10 @@ def upload():
 def get_data():
     """Ambil data dari data.json"""
     try:
-        if not os.path.exists("data.json"):
+        if not os.path.exists("database/data.json"):
             return jsonify({"status": "empty", "data": []})
 
-        with open("data.json", "r", encoding="utf-8") as f:
+        with open("database/data.json", "r", encoding="utf-8") as f:
             data = json.load(f)
 
         # Pastikan format valid
@@ -88,7 +88,7 @@ def save_json():
         if not data:
             return jsonify({"status": "error", "message": "Data kosong"}), 400
 
-        with open("data.json", "w", encoding="utf-8") as f:
+        with open("database/data.json", "w", encoding="utf-8") as f:
             json.dump(data, f, indent=4, ensure_ascii=False)
 
         return jsonify({"status": "ok"})
@@ -112,7 +112,7 @@ def reset():
             }
         ]
 
-        with open("data.json", "w", encoding="utf-8") as f:
+        with open("database/data.json", "w", encoding="utf-8") as f:
             json.dump(data, f, indent=4, ensure_ascii=False)
 
         return jsonify({"status": "ok"})
@@ -225,10 +225,10 @@ def api_export_history():
 def api_save_current_history():
     """Save current data.json to history"""
     try:
-        if not os.path.exists("data.json"):
+        if not os.path.exists("database/data.json"):
             return jsonify({"status": "error", "message": "No current data to save"}), 400
         
-        with open("data.json", "r", encoding="utf-8") as f:
+        with open("database/data.json", "r", encoding="utf-8") as f:
             data = json.load(f)
         
         if not data or len(data) < 2:

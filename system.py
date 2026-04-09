@@ -43,7 +43,7 @@ def log_error(item, error_msg, error_detail=""):
     item["note"] = full_error
     print(f"❌ ERROR SPK {item['spk']}: {full_error}")
 
-def run_automation(data_file="data.json"):
+def run_automation(data_file="database/data.json"):
     """Main automation function dengan error handling & retry mechanism"""
     
     # Cek apakah automation sudah berjalan

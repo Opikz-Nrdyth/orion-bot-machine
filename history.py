@@ -5,7 +5,7 @@ import os
 from datetime import datetime
 from pathlib import Path
 
-HISTORY_FILE = "history.json"
+HISTORY_FILE = "database/history.json"
 HISTORY_DIR = "history_logs"
 
 # Ensure history directory exists
