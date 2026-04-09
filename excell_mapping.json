@@ -1,0 +1,151 @@
+{
+  "row_start": 8,
+
+  "spk_rule": "^RPI-MMG-\\d{4}-\\d{5}$",
+
+  "columns": {
+    "spk": "F",
+    "no_mc": "C",
+    "nama_produk": "D",
+    "warna": "E"
+  },
+
+  "shift_columns": {
+    "S1": { "weight": "N", "ct": "H", "cavity": "S", "qty": "AF" },
+    "S2": { "weight": "O", "ct": "I", "cavity": "T", "qty": "AG" },
+    "S3": { "weight": "P", "ct": "J", "cavity": "U", "qty": "AH" }
+  },
+
+  "downtime": {
+    "mold": {
+      "S1": { "minute": "HD", "note": "HE" },
+      "S2": { "minute": "JH", "note": "JI" },
+      "S3": { "minute": "LL", "note": "LM" }
+    },
+    "machine": {
+      "S1": { "minute": "HH", "note": "HI" },
+      "S2": { "minute": "JL", "note": "JM" },
+      "S3": { "minute": "LP", "note": "LQ" }
+    },
+    "LISTRIK": {
+      "S1": { "minute": "HL", "note": "HM" },
+      "S2": { "minute": "JP", "note": "JQ" },
+      "S3": { "minute": "LT", "note": "LU" }
+    },
+    "OPERATOR": {
+      "S1": { "minute": "HP", "note": "HQ" },
+      "S2": { "minute": "JT", "note": "JU" },
+      "S3": { "minute": "LX", "note": "LY" }
+    },
+    "BAHAN": {
+      "S1": { "minute": "HT", "note": "HU" },
+      "S2": { "minute": "JX", "note": "JY" },
+      "S3": { "minute": "MB", "note": "MC" }
+    },
+    "STANDBY": {
+      "S1": { "minute": "HX", "note": "HY" },
+      "S2": { "minute": "KB", "note": "KC" },
+      "S3": { "minute": "MF", "note": "MG" }
+    },
+    "WARNA": {
+      "S1": { "minute": "IB", "note": "IC" },
+      "S2": { "minute": "KF", "note": "KG" },
+      "S3": { "minute": "MJ", "note": "MK" }
+    },
+    "SETTER": {
+      "S1": { "minute": "IF", "note": "IG" },
+      "S2": { "minute": "KJ", "note": "KK" },
+      "S3": { "minute": "MN", "note": "MO" }
+    },
+    "EVALUASI QC": {
+      "S1": { "minute": "IJ", "note": "IK" },
+      "S2": { "minute": "KN", "note": "KO" },
+      "S3": { "minute": "MR", "note": "MS" }
+    },
+    "SETUP": {
+      "S1": { "minute": "IN", "note": "IO" },
+      "S2": { "minute": "KR", "note": "KS" },
+      "S3": { "minute": "MV", "note": "MW" }
+    },
+    "TROUBLESHOOTING": {
+      "S1": { "minute": "IR", "note": "IS" },
+      "S2": { "minute": "KV", "note": "KW" },
+      "S3": { "minute": "MZ", "note": "NA" }
+    },
+    "LIBUR": {
+      "S1": { "minute": "IV", "note": "IW" },
+      "S2": { "minute": "KZ", "note": "LA" },
+      "S3": { "minute": "ND", "note": "NE" }
+    },
+    "LAIN-LAIN": {
+      "S1": { "minute": "IZ", "note": "JA" },
+      "S2": { "minute": "LD", "note": "LE" },
+      "S3": { "minute": "NH", "note": "NI" }
+    }
+  },
+
+  "reject": {
+    "S1": [
+      { "reason": "WASTE", "weight": "AS", "note": "SISIRAN" },
+      { "reason": "WASTE", "weight": "AU", "note": "SAPUAN" },
+      { "reason": "TIDAK JADI", "weight": "AW", "note": "BLENDING" },
+      { "reason": "BINTIK HITAM", "weight": "AY", "note": "" },
+      { "reason": "TIDAK JADI", "weight": "BA", "note": "LENGKET" },
+      { "reason": "TIDAK JADI", "weight": "BC", "note": "KROWAK" },
+      { "reason": "TIDAK JADI", "weight": "BE", "note": "GATE LOBANG" },
+      { "reason": "TIDAK JADI", "weight": "BG", "note": "GOSONG" },
+      { "reason": "TIDAK JADI", "weight": "BI", "note": "GELOMBANG" },
+      { "reason": "TIDAK JADI", "weight": "BK", "note": "RING MENYEMPIT" },
+      { "reason": "TIDAK JADI", "weight": "BM", "note": "SNAP MELIPAT" },
+      { "reason": "TIDAK JADI", "weight": "BQ", "note": "SOBEK" },
+      { "reason": "TIDAK JADI", "weight": "BU", "note": "LAIN-LAIN" },
+      { "reason": "TIDAK JADI", "weight": "BW", "note": "FLASH" },
+      { "reason": "WARNA", "weight": "BY", "note": "" },
+      { "reason": "WASTE", "weight": "CA", "note": "SAMPLE QC" },
+      { "reason": "WASTE", "weight": "CC", "note": "RUNNER" },
+      { "reason": "WASTE", "weight": "CE", "note": "TRIAL" }
+    ],
+
+    "S2": [
+      { "reason": "WASTE", "weight": "CN", "note": "SISIRAN" },
+      { "reason": "WASTE", "weight": "CP", "note": "SAPUAN" },
+      { "reason": "TIDAK JADI", "weight": "CR", "note": "BLENDING" },
+      { "reason": "BINTIK HITAM", "weight": "CT", "note": "" },
+      { "reason": "TIDAK JADI", "weight": "CV", "note": "LENGKET" },
+      { "reason": "TIDAK JADI", "weight": "CX", "note": "KROWAK" },
+      { "reason": "TIDAK JADI", "weight": "CZ", "note": "GATE LOBANG" },
+      { "reason": "TIDAK JADI", "weight": "DB", "note": "GOSONG" },
+      { "reason": "TIDAK JADI", "weight": "DD", "note": "GELOMBANG" },
+      { "reason": "TIDAK JADI", "weight": "DF", "note": "RING MENYEMPIT" },
+      { "reason": "TIDAK JADI", "weight": "DH", "note": "SNAP MELIPAT" },
+      { "reason": "TIDAK JADI", "weight": "DL", "note": "SOBEK" },
+      { "reason": "TIDAK JADI", "weight": "DP", "note": "LAIN-LAIN" },
+      { "reason": "TIDAK JADI", "weight": "DR", "note": "FLASH" },
+      { "reason": "WARNA", "weight": "DT", "note": "" },
+      { "reason": "WASTE", "weight": "DV", "note": "SAMPLE QC" },
+      { "reason": "WASTE", "weight": "DX", "note": "RUNNER" },
+      { "reason": "WASTE", "weight": "DZ", "note": "TRIAL" }
+    ],
+
+    "S3": [
+      { "reason": "WASTE", "weight": "EI", "note": "SISIRAN" },
+      { "reason": "WASTE", "weight": "EK", "note": "SAPUAN" },
+      { "reason": "TIDAK JADI", "weight": "EM", "note": "BLENDING" },
+      { "reason": "BINTIK HITAM", "weight": "EO", "note": "" },
+      { "reason": "TIDAK JADI", "weight": "EQ", "note": "LENGKET" },
+      { "reason": "TIDAK JADI", "weight": "ES", "note": "KROWAK" },
+      { "reason": "TIDAK JADI", "weight": "EU", "note": "GATE LOBANG" },
+      { "reason": "TIDAK JADI", "weight": "EW", "note": "GOSONG" },
+      { "reason": "TIDAK JADI", "weight": "EY", "note": "GELOMBANG" },
+      { "reason": "TIDAK JADI", "weight": "FA", "note": "RING MENYEMPIT" },
+      { "reason": "TIDAK JADI", "weight": "FC", "note": "SNAP MELIPAT" },
+      { "reason": "TIDAK JADI", "weight": "FG", "note": "SOBEK" },
+      { "reason": "TIDAK JADI", "weight": "FK", "note": "LAIN-LAIN" },
+      { "reason": "TIDAK JADI", "weight": "FM", "note": "FLASH" },
+      { "reason": "WARNA", "weight": "FO", "note": "" },
+      { "reason": "WASTE", "weight": "FQ", "note": "SAMPLE QC" },
+      { "reason": "WASTE", "weight": "FS", "note": "RUNNER" },
+      { "reason": "WASTE", "weight": "FU", "note": "TRIAL" }
+    ]
+  }
+}

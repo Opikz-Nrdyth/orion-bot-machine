@@ -1,0 +1,398 @@
+1. No MC:C8
+2. nama produk: D8
+3. warna E8
+4. spk di kolom F8
+5. untuk Weight di kolom N8 (S1), O8 (S2), P8 (S3)
+6. untuk CT di kolom H8 (S1), I8 (S2), J8 (S3)
+7. untuk CAVITY di kolom S8 (S1), T8 (S2), U8 (S3)
+8. untuk downtime.
+	Shift 1:
+	
+	res: mold
+	minute: HD8
+	ket: HE8
+	----------
+	res: machine
+	minute: HH8
+	ket: HI8
+	----------
+	res: LISTRIK
+	minute: HL8
+	ket: HM8
+	----------
+	res: OPERATOR
+	minute: HP8
+	ket: HQ8
+	----------
+	res: BAHAN
+	minute: HT8
+	ket: HU8
+	----------
+	res: STANDBY
+	minute: HX8
+	ket: HY8
+	----------
+	res: WARNA
+	minute: IB8
+	ket: IC8
+	----------
+	res: SETTER
+	minute: IF8
+	ket: IG8
+	----------
+	res: EVALUASI QC
+	minute: IJ8
+	ket: IK8
+	----------
+	res: SETUP
+	minute: IN8
+	ket: IO8
+	----------
+	res: TROUBLESHOOTING
+	minute: IR8
+	ket: IS8
+	----------
+	res: LIBUR
+	minute: IV8
+	ket: IW8
+	----------
+	res: LAIN-LAIN
+	minute: IZ8
+	ket: JA8
+	----------
+
+	Shift 2:
+	
+	res: mold
+	minute: JH8
+	ket: JI8
+	----------
+	res: machine
+	minute: JL8
+	ket: JM8
+	----------
+	res: LISTRIK
+	minute: JP8
+	ket: JQ8
+	----------
+	res: OPERATOR
+	minute: JT8
+	ket: JU8
+	----------
+	res: BAHAN
+	minute: JX8
+	ket: JY8
+	----------
+	res: STANDBY
+	minute: KB8
+	ket: KC8
+	----------
+	res: WARNA
+	minute: KF8
+	ket: KG8
+	----------
+	res: SETTER
+	minute: KJ8
+	ket: KK8
+	----------
+	res: EVALUASI QC
+	minute: KN8
+	ket: KO8
+	----------
+	res: SETUP
+	minute: KR8
+	ket: KS8
+	----------
+	res: TROUBLESHOOTING
+	minute: KV8
+	ket: KW8
+	----------
+	res: LIBUR
+	minute: KZ8
+	ket: LA8
+	----------
+	res: LAIN-LAIN
+	minute: LD8
+	ket: LE8
+	----------
+
+	Shift 3:
+	
+	res: mold
+	minute: LL8
+	ket: LM8
+	----------
+	res: machine
+	minute: LP8
+	ket: LQ8
+	----------
+	res: LISTRIK
+	minute: LT8
+	ket: LU8
+	----------
+	res: OPERATOR
+	minute: LX8
+	ket: LY8
+	----------
+	res: BAHAN
+	minute: MB8
+	ket: MC8
+	----------
+	res: STANDBY
+	minute: MF8
+	ket: MG8
+	----------
+	res: WARNA
+	minute: MJ8
+	ket: MK8
+	----------
+	res: SETTER
+	minute: MN8
+	ket: MO8
+	----------
+	res: EVALUASI QC
+	minute: MR8
+	ket: MS8
+	----------
+	res: SETUP
+	minute: MV8
+	ket: MW8
+	----------
+	res: TROUBLESHOOTING
+	minute: MZ8
+	ket: NA8
+	----------
+	res: LIBUR
+	minute: ND8
+	ket: NE8
+	----------
+	res: LAIN-LAIN
+	minute: NH8
+	ket: NI8
+	----------
+9. untuk reject
+	
+	Shift 1:
+
+	Res: WASTE
+	weight:	AS8
+	note: SISIRAN
+	--------------------
+	Res: WASTE
+	weight:	AU8
+	note: SAPUAN
+	--------------------
+	Res: TIDAK JADI
+	weight:	AW8
+	note: BLENDING
+	--------------------
+	Res: BINTIK HITAM
+	weight:	AY
+	note: (INI DI KOSONGKAN)
+	--------------------
+	Res: TIDAK JADI
+	weight:	BA8
+	note: LENGKET
+	--------------------
+	Res: TIDAK JADI
+	weight:	BC8
+	note: KROWAK
+	--------------------
+	Res: TIDAK JADI
+	weight:	BE8
+	note: GATE LOBANG
+	--------------------
+	Res: TIDAK JADI
+	weight:	BG8
+	note: GOSONG
+	--------------------
+	Res: TIDAK JADI
+	weight:	BI8
+	note: GELOMBANG
+	--------------------
+	Res: TIDAK JADI
+	weight:	BK8
+	note: RING MENYEMPIT
+	--------------------
+	Res: TIDAK JADI
+	weight:	BM8
+	note: SNAP MELIPAT
+	--------------------
+	Res: TIDAK JADI
+	weight:	BQ8
+	note: SOBEK
+	--------------------
+	Res: TIDAK JADI
+	weight:	BU8
+	note: LAIN-LAIN (UNTUK NOTE BACA DI COMMENT)
+	--------------------
+	Res: TIDAK JADI
+	weight:	BW8
+	note: FLASH
+	--------------------
+	Res: WARNA
+	weight:	BY8
+	note: (NOTE DI KOSONGKAN)
+	--------------------
+	Res: WASTE
+	weight:	CA8
+	note: SAMPLE QC
+	--------------------
+	Res: WASTE
+	weight:	CC8
+	note: RUNNER
+	--------------------
+	Res: WASTE
+	weight:	CE8
+	note: TRIAL
+	--------------------
+
+	Shift 2:
+
+	Res: WASTE
+	weight:	cn8
+	note: SISIRAN
+	--------------------
+	Res: WASTE
+	weight:	CP8
+	note: SAPUAN
+	--------------------
+	Res: TIDAK JADI
+	weight:	CR8
+	note: BLENDING
+	--------------------
+	Res: BINTIK HITAM
+	weight:	CT8
+	note: (INI DI KOSONGKAN)
+	--------------------
+	Res: TIDAK JADI
+	weight:	CV8
+	note: LENGKET
+	--------------------
+	Res: TIDAK JADI
+	weight:	CX8
+	note: KROWAK
+	--------------------
+	Res: TIDAK JADI
+	weight:	CZ8
+	note: GATE LOBANG
+	--------------------
+	Res: TIDAK JADI
+	weight:	DB8
+	note: GOSONG
+	--------------------
+	Res: TIDAK JADI
+	weight:	DD8
+	note: GELOMBANG
+	--------------------
+	Res: TIDAK JADI
+	weight:	DF8
+	note: RING MENYEMPIT
+	--------------------
+	Res: TIDAK JADI
+	weight:	DH8
+	note: SNAP MELIPAT
+	--------------------
+	Res: TIDAK JADI
+	weight:	DL8
+	note: SOBEK
+	--------------------
+	Res: TIDAK JADI
+	weight:	DP8
+	note: LAIN-LAIN (UNTUK NOTE BACA DI COMMENT)
+	--------------------
+	Res: TIDAK JADI
+	weight:	DR8
+	note: FLASH
+	--------------------
+	Res: WARNA
+	weight:	DT8
+	note: (NOTE DI KOSONGKAN)
+	--------------------
+	Res: WASTE
+	weight:	DV8
+	note: SAMPLE QC
+	--------------------
+	Res: WASTE
+	weight:	DX8
+	note: RUNNER
+	--------------------
+	Res: WASTE
+	weight:	DZ8
+	note: TRIAL
+	--------------------
+
+	Shift 2:
+
+	Res: WASTE
+	weight:	EI8
+	note: SISIRAN
+	--------------------
+	Res: WASTE
+	weight:	EK8
+	note: SAPUAN
+	--------------------
+	Res: TIDAK JADI
+	weight:	EM8
+	note: BLENDING
+	--------------------
+	Res: BINTIK HITAM
+	weight:	EO8
+	note: (INI DI KOSONGKAN)
+	--------------------
+	Res: TIDAK JADI
+	weight:	EQ8
+	note: LENGKET
+	--------------------
+	Res: TIDAK JADI
+	weight:	ES8
+	note: KROWAK
+	--------------------
+	Res: TIDAK JADI
+	weight:	EU8
+	note: GATE LOBANG
+	--------------------
+	Res: TIDAK JADI
+	weight:	EW8
+	note: GOSONG
+	--------------------
+	Res: TIDAK JADI
+	weight:	EY8
+	note: GELOMBANG
+	--------------------
+	Res: TIDAK JADI
+	weight:	FA8
+	note: RING MENYEMPIT
+	--------------------
+	Res: TIDAK JADI
+	weight:	FC8
+	note: SNAP MELIPAT
+	--------------------
+	Res: TIDAK JADI
+	weight:	FG8
+	note: SOBEK
+	--------------------
+	Res: TIDAK JADI
+	weight:	FK8
+	note: LAIN-LAIN (UNTUK NOTE BACA DI COMMENT)
+	--------------------
+	Res: TIDAK JADI
+	weight:	FM8
+	note: FLASH
+	--------------------
+	Res: WARNA
+	weight:	FO8
+	note: (NOTE DI KOSONGKAN)
+	--------------------
+	Res: WASTE
+	weight:	FQ8
+	note: SAMPLE QC
+	--------------------
+	Res: WASTE
+	weight:	FS8
+	note: RUNNER
+	--------------------
+	Res: WASTE
+	weight:	FU
+	note: TRIAL
+	--------------------

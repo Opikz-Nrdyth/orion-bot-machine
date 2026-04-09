@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Orion Bot - History & Analytics</title>
+    <link
+      rel="icon"
+      type="image/x-icon"
+      href="https://orion.mmmplas.id/images/mmm-icon.png"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"
+      defer
+    ></script>
+
+    <style>
+      [x-cloak] {
+        display: none !important;
+      }
+      ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #f8fafc;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #cbd5e1;
+        border-radius: 10px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #94a3b8;
+      }
+    </style>
+  </head>
+
+  <body class="bg-[#f3f7fa] font-sans text-slate-900 antialiased">
+    <div
+      class="max-w-7xl mx-auto py-8 px-4"
+      x-data="historyPage()"
+      x-init="loadSummary(); loadHistory()"
+      x-cloak
+    >
+      <!-- Header -->
+      <div
+        class="flex flex-col md:flex-row items-center justify-between mb-8 gap-4"
+      >
+        <div class="flex items-center gap-3">
+          <div
+            class="bg-indigo-600 p-2.5 rounded-xl shadow-lg shadow-indigo-200"
+          >
+            <svg
+              width="32"
+              height="32"
+              viewBox="0 0 24 24"
+              fill="white"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M12 2C11.4477 2 11 2.44772 11 3V5H7C5.34315 5 4 6.34315 4 8V16C4 17.6569 5.34315 19 7 19H17C18.6569 19 20 17.6569 20 16V8C20 6.34315 18.6569 5 17 5H13V3C13 2.44772 12.5523 2 12 2ZM7 9C7.55228 9 8 9.44772 8 10C8 10.5523 7.55228 11 7 11C6.44772 11 6 10.5523 6 10C6 9.44772 6.44772 9 7 9ZM17 9C17.5523 9 18 9.44772 18 10C18 10.5523 17.5523 11 17 11C16.4477 11 16 10.5523 16 10C16 9.44772 16.4477 9 17 9ZM9 14H15C15.5523 14 16 14.4477 16 15C16 15.5523 15.5523 16 15 16H9C8.44772 16 8 15.5523 8 15C8 14.4477 8.44772 14 9 14Z"
+              />
+            </svg>
+          </div>
+          <div>
+            <h1
+              class="text-2xl font-black text-slate-800 tracking-tight leading-none"
+            >
+              HISTORY & ANALYTICS
+            </h1>
+            <p
+              class="text-indigo-600 font-bold text-xs tracking-[0.2em] uppercase"
+            >
+              orion.mmmplas.id
+            </p>
+          </div>
+        </div>
+
+        <a
+          href="/"
+          class="bg-slate-600 hover:bg-slate-700 text-white font-bold py-3 px-4 rounded-xl transition-all"
+        >
+          ← Back to Bot
+        </a>
+      </div>
+
+      <!-- Summary Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-5 gap-4 mb-8">
+        <div class="bg-white rounded-2xl p-6 shadow-lg border border-slate-200">
+          <p class="text-xs text-slate-500 font-bold mb-2">TOTAL RUNS</p>
+          <p
+            class="text-3xl font-black text-indigo-600"
+            x-text="summary.total_runs || 0"
+          ></p>
+        </div>
+        <div class="bg-white rounded-2xl p-6 shadow-lg border border-slate-200">
+          <p class="text-xs text-slate-500 font-bold mb-2">TOTAL ITEMS</p>
+          <p
+            class="text-3xl font-black text-blue-600"
+            x-text="summary.total_items || 0"
+          ></p>
+        </div>
+        <div class="bg-white rounded-2xl p-6 shadow-lg border border-slate-200">
+          <p class="text-xs text-slate-500 font-bold mb-2">BERHASIL</p>
+          <p
+            class="text-3xl font-black text-emerald-600"
+            x-text="summary.total_success || 0"
+          ></p>
+        </div>
+        <div class="bg-white rounded-2xl p-6 shadow-lg border border-slate-200">
+          <p class="text-xs text-slate-500 font-bold mb-2">GAGAL</p>
+          <p
+            class="text-3xl font-black text-rose-600"
+            x-text="summary.total_fail || 0"
+          ></p>
+        </div>
+        <div class="bg-white rounded-2xl p-6 shadow-lg border border-slate-200">
+          <p class="text-xs text-slate-500 font-bold mb-2">AVG SUCCESS RATE</p>
+          <p
+            class="text-3xl font-black text-amber-600"
+            x-text="(summary.average_success_rate || 0).toFixed(1) + '%'"
+          ></p>
+        </div>
+      </div>
+
+      <!-- Filters -->
+      <div
+        class="bg-white rounded-2xl shadow-lg border border-slate-200 p-6 mb-8"
+      >
+        <h2 class="text-lg font-bold text-slate-700 mb-4">Filter & Search</h2>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+          <div>
+            <label class="text-sm font-bold text-slate-600 mb-2 block"
+              >Tanggal</label
+            >
+            <input
+              type="date"
+              x-model="filters.tanggal"
+              @change="applyFilters()"
+              class="w-full px-4 py-2 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none"
+            />
+          </div>
+          <div>
+            <label class="text-sm font-bold text-slate-600 mb-2 block"
+              >Shift</label
+            >
+            <select
+              x-model="filters.shift"
+              @change="applyFilters()"
+              class="w-full px-4 py-2 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none"
+            >
+              <option value="">Semua Shift</option>
+              <option value="Shift 1">Shift 1</option>
+              <option value="Shift 2">Shift 2</option>
+              <option value="Shift 3">Shift 3</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-sm font-bold text-slate-600 mb-2 block"
+              >Search (SPK/MC)</label
+            >
+            <input
+              type="text"
+              x-model="filters.search"
+              @keyup.debounce="applyFilters()"
+              placeholder="RPI-MMG-..."
+              class="w-full px-4 py-2 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none"
+            />
+          </div>
+          <div class="flex items-end gap-2">
+            <button
+              @click="resetFilters()"
+              class="flex-1 bg-slate-500 hover:bg-slate-600 text-white font-bold py-2 rounded-lg transition-all"
+            >
+              Reset
+            </button>
+            <button
+              @click="exportCSV()"
+              class="flex-1 bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-2 rounded-lg transition-all"
+            >
+              Export CSV
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- History Table -->
+      <div
+        class="bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden"
+      >
+        <div class="border-b border-slate-200 bg-slate-50 px-6 py-4">
+          <h2 class="font-bold text-slate-700">
+            History Runs (<span x-text="historyList.length"></span>)
+          </h2>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead class="bg-slate-100 border-b border-slate-200">
+              <tr class="text-left text-xs font-bold text-slate-600 uppercase">
+                <th class="px-6 py-4">Run ID</th>
+                <th class="px-6 py-4">Tanggal</th>
+                <th class="px-6 py-4">Shift</th>
+                <th class="px-6 py-4">Total Items</th>
+                <th class="px-6 py-4">Selesai</th>
+                <th class="px-6 py-4">Gagal</th>
+                <th class="px-6 py-4">Success Rate</th>
+                <th class="px-6 py-4">Timestamp</th>
+                <th class="px-6 py-4">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <template x-for="(item, idx) in historyList" :key="item.run_id">
+                <tr
+                  :class="idx % 2 === 0 ? 'bg-white' : 'bg-slate-50'"
+                  class="border-b border-slate-200 hover:bg-slate-100 transition-all"
+                >
+                  <td
+                    class="px-6 py-4 font-mono text-xs"
+                    x-text="item.run_id"
+                  ></td>
+                  <td class="px-6 py-4" x-text="item.metadata.tanggal"></td>
+                  <td class="px-6 py-4" x-text="item.metadata.shift"></td>
+                  <td
+                    class="px-6 py-4 font-bold"
+                    x-text="item.items_count"
+                  ></td>
+                  <td class="px-6 py-4">
+                    <span
+                      class="bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full text-xs font-bold"
+                    >
+                      <span x-text="item.stats.selesai"></span>
+                    </span>
+                  </td>
+                  <td class="px-6 py-4">
+                    <span
+                      class="bg-rose-100 text-rose-700 px-3 py-1 rounded-full text-xs font-bold"
+                    >
+                      <span x-text="item.stats.gagal"></span>
+                    </span>
+                  </td>
+                  <td class="px-6 py-4">
+                    <span
+                      :class="{
+                        'text-emerald-600': item.stats.success_rate >= 80,
+                        'text-amber-600': item.stats.success_rate >= 50 && item.stats.success_rate < 80,
+                        'text-rose-600': item.stats.success_rate < 50
+                      }"
+                      class="font-bold"
+                      x-text="item.stats.success_rate.toFixed(1) + '%'"
+                    ></span>
+                  </td>
+                  <td class="px-6 py-4 text-xs text-slate-500">
+                    <span
+                      x-text="new Date(item.timestamp).toLocaleString('id-ID')"
+                    ></span>
+                  </td>
+                  <td class="px-6 py-4">
+                    <button
+                      @click="viewDetail(item.run_id)"
+                      class="bg-indigo-500 hover:bg-indigo-600 text-white px-3 py-1 rounded text-xs font-bold transition-all"
+                    >
+                      Detail
+                    </button>
+                  </td>
+                </tr>
+              </template>
+            </tbody>
+          </table>
+        </div>
+
+        <div x-show="historyList.length === 0" class="p-8 text-center">
+          <p class="text-slate-500">
+            Belum ada history. Jalankan automation untuk membuat history.
+          </p>
+        </div>
+      </div>
+
+      <!-- Detail Modal -->
+      <div
+        x-show="showDetail"
+        x-transition
+        class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4"
+      >
+        <div
+          class="bg-white rounded-2xl max-w-2xl w-full max-h-96 overflow-y-auto"
+        >
+          <div
+            class="sticky top-0 bg-slate-100 border-b border-slate-200 px-6 py-4 flex justify-between items-center"
+          >
+            <h2 class="font-bold text-lg">
+              Run Detail: <span x-text="selectedRunId"></span>
+            </h2>
+            <button
+              @click="showDetail = false"
+              class="text-slate-600 hover:text-slate-900 text-2xl"
+            >
+              ×
+            </button>
+          </div>
+
+          <div x-show="selectedDetail" class="p-6">
+            <!-- Metadata -->
+            <div class="mb-6">
+              <h3 class="font-bold text-slate-700 mb-3">Metadata</h3>
+              <div class="grid grid-cols-2 gap-4 text-sm">
+                <div>
+                  <p class="text-slate-500">Tanggal</p>
+                  <p
+                    class="font-bold"
+                    x-text="selectedDetail.metadata?.tanggal || '-'"
+                  ></p>
+                </div>
+                <div>
+                  <p class="text-slate-500">Shift</p>
+                  <p
+                    class="font-bold"
+                    x-text="selectedDetail.metadata?.shift || '-'"
+                  ></p>
+                </div>
+                <div>
+                  <p class="text-slate-500">Shift Head</p>
+                  <p
+                    class="font-bold"
+                    x-text="selectedDetail.metadata?.shift_head || '-'"
+                  ></p>
+                </div>
+                <div>
+                  <p class="text-slate-500">QC</p>
+                  <p
+                    class="font-bold"
+                    x-text="selectedDetail.metadata?.qc || '-'"
+                  ></p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="mb-6">
+              <h3 class="font-bold text-slate-700 mb-3">Statistics</h3>
+              <div class="grid grid-cols-4 gap-2 text-xs text-center">
+                <div class="bg-slate-100 p-3 rounded">
+                  <p class="text-slate-600 font-bold">Total</p>
+                  <p
+                    class="text-lg font-bold text-slate-900"
+                    x-text="selectedDetail.stats?.total || 0"
+                  ></p>
+                </div>
+                <div class="bg-emerald-100 p-3 rounded">
+                  <p class="text-emerald-600 font-bold">Selesai</p>
+                  <p
+                    class="text-lg font-bold text-emerald-700"
+                    x-text="selectedDetail.stats?.selesai || 0"
+                  ></p>
+                </div>
+                <div class="bg-rose-100 p-3 rounded">
+                  <p class="text-rose-600 font-bold">Gagal</p>
+                  <p
+                    class="text-lg font-bold text-rose-700"
+                    x-text="selectedDetail.stats?.gagal || 0"
+                  ></p>
+                </div>
+                <div class="bg-amber-100 p-3 rounded">
+                  <p class="text-amber-600 font-bold">Rate</p>
+                  <p
+                    class="text-lg font-bold text-amber-700"
+                    x-text="(selectedDetail.stats?.success_rate || 0).toFixed(1) + '%'"
+                  ></p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Items Preview -->
+            <div>
+              <h3 class="font-bold text-slate-700 mb-3">Items (First 10)</h3>
+              <div class="space-y-2 max-h-48 overflow-y-auto">
+                <template
+                  x-for="(item, idx) in (selectedDetail.input_data || []).slice(0, 10)"
+                  :key="idx"
+                >
+                  <div class="bg-slate-50 p-3 rounded border border-slate-200">
+                    <div class="flex justify-between items-start">
+                      <div>
+                        <p class="font-bold text-sm" x-text="item.spk"></p>
+                        <p
+                          class="text-xs text-slate-600"
+                          x-text="item.nama_produk"
+                        ></p>
+                      </div>
+                      <span
+                        :class="{
+                          'bg-emerald-100 text-emerald-700': item.status === 'selesai',
+                          'bg-rose-100 text-rose-700': item.status === 'gagal',
+                          'bg-amber-100 text-amber-700': item.status === 'outstanding',
+                          'bg-slate-100 text-slate-700': item.status === 'belum terinput'
+                        }"
+                        class="text-xs font-bold px-2 py-1 rounded"
+                        x-text="item.status"
+                      ></span>
+                    </div>
+                  </div>
+                </template>
+              </div>
+              <p
+                x-show="(selectedDetail.input_data || []).length > 10"
+                class="text-xs text-slate-500 mt-2"
+              >
+                +<span
+                  x-text="(selectedDetail.input_data || []).length - 10"
+                ></span>
+                more items
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      function historyPage() {
+        return {
+          summary: {},
+          historyList: [],
+          filters: {
+            tanggal: "",
+            shift: "",
+            search: "",
+          },
+          showDetail: false,
+          selectedRunId: "",
+          selectedDetail: null,
+
+          loadSummary() {
+            fetch("/api/history/summary")
+              .then((r) => r.json())
+              .then((data) => {
+                if (data.status === "ok") {
+                  this.summary = data.data;
+                }
+              });
+          },
+
+          loadHistory() {
+            this.applyFilters();
+          },
+
+          applyFilters() {
+            const params = new URLSearchParams();
+            if (this.filters.tanggal)
+              params.append("tanggal", this.filters.tanggal);
+            if (this.filters.shift) params.append("shift", this.filters.shift);
+            if (this.filters.search)
+              params.append("search", this.filters.search);
+
+            fetch(`/api/history?${params}`)
+              .then((r) => r.json())
+              .then((data) => {
+                if (data.status === "ok") {
+                  // Sort by timestamp descending (newest first)
+                  this.historyList = (data.data || []).sort(
+                    (a, b) => new Date(b.timestamp) - new Date(a.timestamp),
+                  );
+                }
+              });
+          },
+
+          resetFilters() {
+            this.filters.tanggal = "";
+            this.filters.shift = "";
+            this.filters.search = "";
+            this.applyFilters();
+          },
+
+          viewDetail(runId) {
+            this.selectedRunId = runId;
+            fetch(`/api/history/${runId}`)
+              .then((r) => r.json())
+              .then((data) => {
+                if (data.status === "ok") {
+                  this.selectedDetail = data.data;
+                  this.showDetail = true;
+                }
+              });
+          },
+
+          exportCSV() {
+            const params = new URLSearchParams();
+            if (this.filters.tanggal)
+              params.append("tanggal", this.filters.tanggal);
+            if (this.filters.shift) params.append("shift", this.filters.shift);
+
+            window.location.href = `/api/history/export?${params}`;
+          },
+        };
+      }
+    </script>
+  </body>
+</html>
