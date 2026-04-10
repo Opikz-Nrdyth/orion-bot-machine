@@ -3,7 +3,7 @@ import pandas as pd
 import json
 import re
 from openpyxl import load_workbook   # <-- WAJIB ADA DI ATAS
-from model_data import enrich_items_with_warnings, update_model_from_items
+from model_data import enrich_items_with_warnings
 
 
 def load_mapping():
@@ -161,12 +161,6 @@ def extract_excel(file_path, sheet_name, shift, tanggal, shift_head, qc):
     # Ini TIDAK mengubah nilai, hanya menambahkan warnings
     # =====================================================
     results = enrich_items_with_warnings(results)
-
-    # =====================================================
-    # UPDATE MODEL - Tambahkan data baru ke model statistik
-    # Agar model semakin pintar dari waktu ke waktu
-    # =====================================================
-    update_model_from_items(results)
 
     # FINAL JSON
     shift_code = "Shift 1" if shift == "S1" else "Shift 2" if shift == "S2" else "Shift 3"

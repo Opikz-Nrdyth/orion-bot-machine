@@ -86,7 +86,7 @@ def get_data():
 
 @app.route("/save-json", methods=["POST"])
 def save_json():
-    """Simpan data yang sudah di-edit"""
+    """Simpan data yang sudah di-edit + update model statistik"""
     try:
         data = request.get_json()
 
@@ -95,6 +95,17 @@ def save_json():
 
         with open("database/data.json", "w", encoding="utf-8") as f:
             json.dump(data, f, indent=4, ensure_ascii=False)
+
+        # Update model dari data yang baru disimpan
+        # Model belajar dari data yang sudah dikonfirmasi user (setelah Save)
+        try:
+            if isinstance(data, list) and len(data) >= 2:
+                input_items = data[1].get("input", [])
+                if input_items:
+                    update_model_from_items(input_items)
+        except Exception as model_err:
+            # Jangan gagalkan save hanya karena model error
+            print(f"⚠️ Model update warning: {model_err}")
 
         return jsonify({"status": "ok"})
     except Exception as e:
