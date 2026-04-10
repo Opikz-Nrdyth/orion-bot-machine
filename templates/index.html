@@ -417,6 +417,49 @@
           </div>
         </div>
 
+        <!-- WARNING BANNER - hanya muncul jika ada anomaly -->
+        <template x-if="countWarnings() > 0">
+          <div
+            class="mx-6 mb-4 bg-amber-50 border border-amber-200 rounded-2xl p-4"
+          >
+            <div class="flex items-center gap-3">
+              <div class="bg-amber-100 p-2 rounded-lg flex-shrink-0">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-5 w-5 text-amber-600"
+                  viewBox="0 0 20 20"
+                  fill="currentColor"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z"
+                    clip-rule="evenodd"
+                  />
+                </svg>
+              </div>
+              <div class="flex-1">
+                <p class="text-sm font-bold text-amber-900">
+                  ⚠️ Terdeteksi <span x-text="countWarnings()"></span> anomali
+                  data
+                </p>
+                <p class="text-xs text-amber-700 mt-0.5">
+                  Beberapa nilai Weight / CT / PCS menyimpang dari rata-rata
+                  historis. Hover ikon ⚠️ untuk detail. Bot tetap berjalan
+                  normal.
+                </p>
+              </div>
+              <div class="text-right flex-shrink-0">
+                <p class="text-xs text-amber-600 font-semibold">
+                  Toleransi: CT ±90% | Weight ±80% | PCS ±500
+                </p>
+                <p class="text-xs text-amber-500">
+                  Data model dari history upload sebelumnya
+                </p>
+              </div>
+            </div>
+          </div>
+        </template>
+
         <div class="overflow-x-auto">
           <table class="w-full text-sm">
             <thead class="bg-slate-100/50 border-b border-slate-200">
@@ -455,24 +498,144 @@
                     <p x-text="row.warna" class="text-xs"></p>
                   </td>
 
+                  <!-- WEIGHT CELL with anomaly alert -->
                   <td class="px-5 py-3 w-10">
-                    <input
-                      x-model="row.weight"
-                      class="bg-transparent border-b border-transparent focus:border-indigo-300 w-16 py-1 outline-none transition-all"
-                    />
+                    <div class="flex items-center gap-1">
+                      <input
+                        x-model="row.weight"
+                        :class="row.warnings && row.warnings.weight ? 'border-amber-400 bg-amber-50 text-amber-800 font-bold' : 'border-transparent'"
+                        class="bg-transparent border-b focus:border-indigo-300 w-16 py-1 outline-none transition-all"
+                      />
+                      <template x-if="row.warnings && row.warnings.weight">
+                        <div class="relative group/ww flex-shrink-0">
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            class="h-4 w-4 text-amber-500 cursor-help flex-shrink-0"
+                            viewBox="0 0 20 20"
+                            fill="currentColor"
+                          >
+                            <path
+                              fill-rule="evenodd"
+                              d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z"
+                              clip-rule="evenodd"
+                            />
+                          </svg>
+                          <div
+                            class="absolute left-1/2 -translate-x-1/2 bottom-6 z-50 hidden group-hover/ww:block w-56 bg-gray-900 text-white text-xs rounded-xl px-3 py-2 shadow-xl pointer-events-none"
+                          >
+                            <p class="font-bold text-amber-300 mb-1">
+                              ⚠️ Anomali Weight
+                            </p>
+                            <p x-text="row.warnings.weight"></p>
+                            <template
+                              x-if="row.warnings._model_info && row.warnings._model_info.weight_mean"
+                            >
+                              <p class="mt-1 text-gray-300">
+                                Rata-rata:
+                                <span
+                                  class="text-white font-bold"
+                                  x-text="row.warnings._model_info.weight_mean"
+                                ></span
+                                >g
+                              </p>
+                            </template>
+                          </div>
+                        </div>
+                      </template>
+                    </div>
                   </td>
+                  <!-- CT CELL with anomaly alert -->
                   <td class="px-5 py-3 w-10">
-                    <input
-                      x-model="row.ct"
-                      class="bg-transparent border-b border-transparent focus:border-indigo-300 w-12 py-1 outline-none transition-all"
-                    />
+                    <div class="flex items-center gap-1">
+                      <input
+                        x-model="row.ct"
+                        :class="row.warnings && row.warnings.ct ? 'border-amber-400 bg-amber-50 text-amber-800 font-bold' : 'border-transparent'"
+                        class="bg-transparent border-b focus:border-indigo-300 w-12 py-1 outline-none transition-all"
+                      />
+                      <template x-if="row.warnings && row.warnings.ct">
+                        <div class="relative group/ct flex-shrink-0">
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            class="h-4 w-4 text-amber-500 cursor-help flex-shrink-0"
+                            viewBox="0 0 20 20"
+                            fill="currentColor"
+                          >
+                            <path
+                              fill-rule="evenodd"
+                              d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z"
+                              clip-rule="evenodd"
+                            />
+                          </svg>
+                          <div
+                            class="absolute left-1/2 -translate-x-1/2 bottom-6 z-50 hidden group-hover/ct:block w-56 bg-gray-900 text-white text-xs rounded-xl px-3 py-2 shadow-xl pointer-events-none"
+                          >
+                            <p class="font-bold text-amber-300 mb-1">
+                              ⚠️ Anomali CT
+                            </p>
+                            <p x-text="row.warnings.ct"></p>
+                            <template
+                              x-if="row.warnings._model_info && row.warnings._model_info.ct_mean"
+                            >
+                              <p class="mt-1 text-gray-300">
+                                Rata-rata:
+                                <span
+                                  class="text-white font-bold"
+                                  x-text="row.warnings._model_info.ct_mean"
+                                ></span
+                                >s
+                              </p>
+                            </template>
+                          </div>
+                        </div>
+                      </template>
+                    </div>
                   </td>
+                  <!-- PCS CELL with anomaly alert -->
                   <td class="px-5 py-3 font-black text-indigo-700 w-16">
-                    <input
-                      :value="formatThousands(row.pcs)"
-                      @input="row.pcs = $event.target.value.replace(/,/g,'')"
-                      class="bg-transparent border-b border-transparent focus:border-indigo-300 w-20 py-1 outline-none font-black"
-                    />
+                    <div class="flex items-center gap-1">
+                      <input
+                        :value="formatThousands(row.pcs)"
+                        @input="row.pcs = $event.target.value.replace(/,/g,'')"
+                        :class="row.warnings && row.warnings.pcs ? 'border-amber-400 bg-amber-50 text-amber-800 font-bold' : 'border-transparent'"
+                        class="bg-transparent border-b focus:border-indigo-300 w-20 py-1 outline-none font-black"
+                      />
+                      <template x-if="row.warnings && row.warnings.pcs">
+                        <div class="relative group/pc flex-shrink-0">
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            class="h-4 w-4 text-amber-500 cursor-help flex-shrink-0"
+                            viewBox="0 0 20 20"
+                            fill="currentColor"
+                          >
+                            <path
+                              fill-rule="evenodd"
+                              d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z"
+                              clip-rule="evenodd"
+                            />
+                          </svg>
+                          <div
+                            class="absolute left-1/2 -translate-x-1/2 bottom-6 z-50 hidden group-hover/pc:block w-56 bg-gray-900 text-white text-xs rounded-xl px-3 py-2 shadow-xl pointer-events-none"
+                          >
+                            <p class="font-bold text-amber-300 mb-1">
+                              ⚠️ Anomali PCS
+                            </p>
+                            <p x-text="row.warnings.pcs"></p>
+                            <template
+                              x-if="row.warnings._model_info && row.warnings._model_info.pcs_mean"
+                            >
+                              <p class="mt-1 text-gray-300">
+                                Rata-rata:
+                                <span
+                                  class="text-white font-bold"
+                                  x-text="Math.round(row.warnings._model_info.pcs_mean).toLocaleString('en-US')"
+                                ></span>
+                                pcs
+                              </p>
+                            </template>
+                          </div>
+                        </div>
+                      </template>
+                    </div>
                   </td>
                   <td class="px-5 py-3 w-10">
                     <input
@@ -683,6 +846,13 @@
             return (this.results[1].input || []).filter(
               (x) => x.status === status,
             ).length;
+          },
+
+          countWarnings() {
+            return (this.results[1].input || []).filter((row) => {
+              const w = row.warnings || {};
+              return w.ct || w.weight || w.pcs;
+            }).length;
           },
 
           formatThousands(num) {

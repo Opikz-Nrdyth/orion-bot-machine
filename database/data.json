@@ -1,12 +1,499 @@
 [
     {
-        "qc": "",
-        "sheet": "",
-        "shift": "",
-        "shift_head": "",
-        "tanggal": ""
+        "qc": "PANJI",
+        "sheet": "5",
+        "shift": "Shift 2",
+        "shift_head": "BAGAS",
+        "tanggal": "2026-04-11"
     },
     {
-        "input": []
+        "input": [
+            {
+                "cavity": "6",
+                "ct": "16",
+                "downtime": [],
+                "nama_produk": "Handle 5 Kg Polos",
+                "no_mc": "20",
+                "note": "",
+                "pcs": "12000",
+                "reject": [
+                    {
+                        "note": "SAMPLE QC",
+                        "reason": "WASTE SAMPLE QC",
+                        "weight": 0.07
+                    }
+                ],
+                "spk": "RPI-MMG-2604-00004",
+                "status": "belum terinput",
+                "warna": "Putih Cerah",
+                "warnings": {
+                    "_model_info": {
+                        "ct_mean": null,
+                        "pcs_mean": null,
+                        "sample_count": 1,
+                        "weight_mean": null
+                    }
+                },
+                "weight": "5"
+            },
+            {
+                "cavity": "5",
+                "ct": "27",
+                "downtime": [],
+                "nama_produk": "Handle 5 kg TGM No. 1",
+                "no_mc": "34",
+                "note": "",
+                "pcs": "5000",
+                "reject": [
+                    {
+                        "note": "SAMPLE QC",
+                        "reason": "WASTE SAMPLE QC",
+                        "weight": 0.06
+                    }
+                ],
+                "spk": "RPI-MMG-2603-00080",
+                "status": "belum terinput",
+                "warna": "Putih Cerah (PP)",
+                "warnings": {
+                    "_model_info": {
+                        "ct_mean": null,
+                        "pcs_mean": null,
+                        "sample_count": 2,
+                        "weight_mean": null
+                    }
+                },
+                "weight": "6"
+            },
+            {
+                "cavity": "5",
+                "ct": "27",
+                "downtime": [],
+                "nama_produk": "Handle 5 kg TGM No. 3",
+                "no_mc": "35",
+                "note": "",
+                "pcs": "5000",
+                "reject": [
+                    {
+                        "note": "SAMPLE QC",
+                        "reason": "WASTE SAMPLE QC",
+                        "weight": 0.06
+                    }
+                ],
+                "spk": "RPI-MMG-2604-00008",
+                "status": "belum terinput",
+                "warna": "Putih Cerah (PP)",
+                "warnings": {
+                    "_model_info": {
+                        "ct_mean": null,
+                        "pcs_mean": null,
+                        "sample_count": 1,
+                        "weight_mean": null
+                    }
+                },
+                "weight": "6"
+            },
+            {
+                "cavity": "4",
+                "ct": "29",
+                "downtime": [],
+                "nama_produk": "Handle pail gelombang",
+                "no_mc": "47",
+                "note": "",
+                "pcs": "3900",
+                "reject": [],
+                "spk": "RPI-MMG-2603-00081",
+                "status": "belum terinput",
+                "warna": "Clear",
+                "warnings": {
+                    "_model_info": {
+                        "ct_mean": null,
+                        "pcs_mean": null,
+                        "sample_count": 2,
+                        "weight_mean": null
+                    }
+                },
+                "weight": "26"
+            },
+            {
+                "cavity": "1",
+                "ct": "36",
+                "downtime": [],
+                "nama_produk": "Tutup Pail No. 8 Polos",
+                "no_mc": "48",
+                "note": "",
+                "pcs": "775",
+                "reject": [
+                    {
+                        "note": "BINTIK HITAM",
+                        "reason": "BINTIK HITAM",
+                        "weight": 0.51
+                    },
+                    {
+                        "note": "LENGKET (0.27) + overcut (0.27)",
+                        "reason": "TIDAK JADI",
+                        "weight": 0.54
+                    },
+                    {
+                        "note": "SAMPLE QC",
+                        "reason": "WASTE SAMPLE QC",
+                        "weight": 0.76
+                    }
+                ],
+                "spk": "RPI-MMG-2604-00005",
+                "status": "belum terinput",
+                "warna": "Putih Cerah (PP)",
+                "warnings": {
+                    "_model_info": {
+                        "ct_mean": null,
+                        "pcs_mean": null,
+                        "sample_count": 1,
+                        "weight_mean": null
+                    }
+                },
+                "weight": "254"
+            },
+            {
+                "cavity": "1",
+                "ct": "37",
+                "downtime": [],
+                "nama_produk": "Tutup Pail No. 6 Polos",
+                "no_mc": "49",
+                "note": "",
+                "pcs": "750",
+                "reject": [
+                    {
+                        "note": "SNAP MELIPAT",
+                        "reason": "TIDAK JADI",
+                        "weight": 2.7
+                    },
+                    {
+                        "note": "SAMPLE QC",
+                        "reason": "WASTE SAMPLE QC",
+                        "weight": 0.75
+                    }
+                ],
+                "spk": "RPI-MMG-2603-00083",
+                "status": "belum terinput",
+                "warna": "Putih Cerah",
+                "warnings": {
+                    "_model_info": {
+                        "ct_mean": null,
+                        "pcs_mean": null,
+                        "sample_count": 1,
+                        "weight_mean": null
+                    }
+                },
+                "weight": "254"
+            },
+            {
+                "cavity": "1",
+                "ct": "16",
+                "downtime": [],
+                "nama_produk": "Tutup 5 kg No. 31 Logo",
+                "no_mc": "89",
+                "note": "",
+                "pcs": "1800",
+                "reject": [
+                    {
+                        "note": "SAMPLE QC",
+                        "reason": "WASTE SAMPLE QC",
+                        "weight": 0.09
+                    }
+                ],
+                "spk": "RPI-MMG-2603-00084",
+                "status": "belum terinput",
+                "warna": "Putih Cerah",
+                "warnings": {
+                    "_model_info": {
+                        "ct_mean": null,
+                        "pcs_mean": null,
+                        "sample_count": 1,
+                        "weight_mean": null
+                    }
+                },
+                "weight": "45"
+            },
+            {
+                "cavity": "1",
+                "ct": "24",
+                "downtime": [],
+                "nama_produk": "Tutup pail No. 14 Polos TM",
+                "no_mc": "118",
+                "note": "",
+                "pcs": "550",
+                "reject": [
+                    {
+                        "note": "GOSONG",
+                        "reason": "TIDAK JADI",
+                        "weight": 0.66
+                    },
+                    {
+                        "note": "WARNA",
+                        "reason": "WARNA",
+                        "weight": 0.84
+                    },
+                    {
+                        "note": "SAMPLE QC",
+                        "reason": "WASTE SAMPLE QC",
+                        "weight": 0.62
+                    }
+                ],
+                "spk": "RPI-MMG-2604-00002",
+                "status": "belum terinput",
+                "warna": "Putih Cerah",
+                "warnings": {
+                    "_model_info": {
+                        "ct_mean": null,
+                        "pcs_mean": null,
+                        "sample_count": 1,
+                        "weight_mean": null
+                    }
+                },
+                "weight": "207.5"
+            },
+            {
+                "cavity": "1",
+                "ct": "24",
+                "downtime": [],
+                "nama_produk": "Tutup pail No. 14 Polos TM",
+                "no_mc": "118",
+                "note": "",
+                "pcs": "650",
+                "reject": [],
+                "spk": "RPI-MMG-2604-00006",
+                "status": "belum terinput",
+                "warna": "Putih Cerah",
+                "warnings": {
+                    "_model_info": {
+                        "ct_mean": null,
+                        "pcs_mean": null,
+                        "sample_count": 1,
+                        "weight_mean": null
+                    }
+                },
+                "weight": "207.5"
+            },
+            {
+                "cavity": "4",
+                "ct": "29",
+                "downtime": [],
+                "nama_produk": "Handle pail polos",
+                "no_mc": "121",
+                "note": "",
+                "pcs": "300",
+                "reject": [
+                    {
+                        "note": "RUNNER",
+                        "reason": "WASTE RUNNER",
+                        "weight": 3.38
+                    }
+                ],
+                "spk": "RPI-MMG-2603-00067",
+                "status": "belum terinput",
+                "warna": "Clear",
+                "warnings": {
+                    "_model_info": {
+                        "ct_mean": null,
+                        "pcs_mean": null,
+                        "sample_count": 1,
+                        "weight_mean": null
+                    }
+                },
+                "weight": "28"
+            },
+            {
+                "cavity": "4",
+                "ct": "29",
+                "downtime": [],
+                "nama_produk": "Handle pail polos",
+                "no_mc": "121",
+                "note": "",
+                "pcs": "1800",
+                "reject": [],
+                "spk": "RPI-MMG-2604-00007",
+                "status": "belum terinput",
+                "warna": "Clear",
+                "warnings": {
+                    "_model_info": {
+                        "ct_mean": null,
+                        "pcs_mean": null,
+                        "sample_count": 1,
+                        "weight_mean": null
+                    }
+                },
+                "weight": "28"
+            },
+            {
+                "cavity": "2",
+                "ct": "14",
+                "downtime": [],
+                "nama_produk": "Tutup 1 L No. 11 ",
+                "no_mc": "122",
+                "note": "",
+                "pcs": "3900",
+                "reject": [
+                    {
+                        "note": "SAMPLE QC",
+                        "reason": "WASTE SAMPLE QC",
+                        "weight": 0.07
+                    }
+                ],
+                "spk": "RPI-MMG-2603-00087",
+                "status": "belum terinput",
+                "warna": "Putih Cerah (PP)",
+                "warnings": {},
+                "weight": "18"
+            },
+            {
+                "cavity": "2",
+                "ct": "15",
+                "downtime": [],
+                "nama_produk": "Tutup 1 L No. 5 Logo",
+                "no_mc": "123",
+                "note": "",
+                "pcs": "3800",
+                "reject": [
+                    {
+                        "note": "SAMPLE QC",
+                        "reason": "WASTE SAMPLE QC",
+                        "weight": 0.07
+                    }
+                ],
+                "spk": "RPI-MMG-2603-00086",
+                "status": "belum terinput",
+                "warna": "Putih Cerah (PP)",
+                "warnings": {
+                    "_model_info": {
+                        "ct_mean": null,
+                        "pcs_mean": null,
+                        "sample_count": 1,
+                        "weight_mean": null
+                    }
+                },
+                "weight": "18"
+            },
+            {
+                "cavity": "1",
+                "ct": "15",
+                "downtime": [],
+                "nama_produk": "Tutup 5 kg no. 18",
+                "no_mc": "124",
+                "note": "",
+                "pcs": "2000",
+                "reject": [
+                    {
+                        "note": "SAMPLE QC",
+                        "reason": "WASTE SAMPLE QC",
+                        "weight": 0.1
+                    }
+                ],
+                "spk": "RPI-MMG-2603-00088",
+                "status": "belum terinput",
+                "warna": "Putih Cerah (PP)",
+                "warnings": {
+                    "_model_info": {
+                        "ct_mean": null,
+                        "pcs_mean": null,
+                        "sample_count": 1,
+                        "weight_mean": null
+                    }
+                },
+                "weight": "54.5"
+            },
+            {
+                "cavity": "2",
+                "ct": "16",
+                "downtime": [],
+                "nama_produk": "Tutup 5 kg No. 7",
+                "no_mc": "126",
+                "note": "",
+                "pcs": "1800",
+                "reject": [
+                    {
+                        "note": "SAMPLE QC",
+                        "reason": "WASTE SAMPLE QC",
+                        "weight": 0.1
+                    }
+                ],
+                "spk": "RPI-MMG-2603-00089",
+                "status": "belum terinput",
+                "warna": "Putih Cerah",
+                "warnings": {
+                    "_model_info": {
+                        "ct_mean": null,
+                        "pcs_mean": null,
+                        "sample_count": 1,
+                        "weight_mean": null
+                    }
+                },
+                "weight": "50.5"
+            },
+            {
+                "cavity": "2",
+                "ct": "17",
+                "downtime": [],
+                "nama_produk": "Tutup 1 L No. 12",
+                "no_mc": "127",
+                "note": "",
+                "pcs": "3350",
+                "reject": [
+                    {
+                        "note": "KROWAK",
+                        "reason": "TIDAK JADI",
+                        "weight": 0.12
+                    },
+                    {
+                        "note": "SAMPLE QC",
+                        "reason": "WASTE SAMPLE QC",
+                        "weight": 0.07
+                    }
+                ],
+                "spk": "RPI-MMG-2603-00090",
+                "status": "belum terinput",
+                "warna": "Putih Cerah (PP)",
+                "warnings": {
+                    "_model_info": {
+                        "ct_mean": null,
+                        "pcs_mean": null,
+                        "sample_count": 1,
+                        "weight_mean": null
+                    }
+                },
+                "weight": "17.5"
+            },
+            {
+                "cavity": "1",
+                "ct": "15",
+                "downtime": [],
+                "nama_produk": "Tutup pail 5kg No.36",
+                "no_mc": "128",
+                "note": "",
+                "pcs": "2000",
+                "reject": [
+                    {
+                        "note": "BINTIK HITAM",
+                        "reason": "BINTIK HITAM",
+                        "weight": 0.05
+                    },
+                    {
+                        "note": "SAMPLE QC",
+                        "reason": "WASTE SAMPLE QC",
+                        "weight": 0.09
+                    }
+                ],
+                "spk": "RPI-MMG-2603-00091",
+                "status": "belum terinput",
+                "warna": "Putih Cerah",
+                "warnings": {
+                    "_model_info": {
+                        "ct_mean": null,
+                        "pcs_mean": null,
+                        "sample_count": 2,
+                        "weight_mean": null
+                    }
+                },
+                "weight": "48"
+            }
+        ]
     }
 ]

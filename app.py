@@ -6,6 +6,7 @@ from io import StringIO
 from extractor import extract_excel
 from system import run_automation, is_automation_running
 from history import save_to_history, get_all_history, filter_history, get_history_summary, get_history_detail, export_history_csv
+from model_data import get_model_stats, update_model_from_items
 import threading
 
 app = Flask(__name__)
@@ -19,6 +20,10 @@ def index():
 @app.route("/history")
 def history_page():
     return render_template("history.html")
+
+@app.route("/mapping-manager")
+def mapping_manager():
+    return render_template("mapping.html")
 
 @app.route("/upload", methods=["POST"])
 def upload():
@@ -156,6 +161,218 @@ def run_bot():
             "running": False
         }), 500
 
+@app.route("/api/mapping/load", methods=["GET"])
+def api_mapping_load():
+    """Load current Excel mapping"""
+    try:
+        with open("database/excell_mapping.json", "r", encoding="utf-8") as f:
+            mapping = json.load(f)
+        
+        return jsonify({
+            "status": "ok",
+            "data": mapping
+        })
+    except FileNotFoundError:
+        return jsonify({"status": "error", "message": "Mapping file not found"}), 404
+    except Exception as e:
+        return jsonify({"status": "error", "message": str(e)}), 500
+ 
+@app.route("/api/mapping/save", methods=["POST"])
+def api_mapping_save():
+    """Save Excel mapping"""
+    try:
+        mapping_data = request.get_json()
+        
+        if not mapping_data:
+            return jsonify({"status": "error", "message": "No data provided"}), 400
+        
+        # Validate required fields
+        required_fields = ["row_start", "spk_rule", "columns", "shift_columns", "downtime", "reject"]
+        for field in required_fields:
+            if field not in mapping_data:
+                return jsonify({"status": "error", "message": f"Missing required field: {field}"}), 400
+        
+        # Save to file
+        with open("excell_mapping.json", "w", encoding="utf-8") as f:
+            json.dump(mapping_data, f, indent=2, ensure_ascii=False)
+        
+        return jsonify({
+            "status": "ok",
+            "message": "Mapping saved successfully"
+        })
+    
+    except Exception as e:
+        return jsonify({"status": "error", "message": str(e)}), 500
+ 
+@app.route("/api/mapping/reset", methods=["POST"])
+def api_mapping_reset():
+    """Reset mapping to default"""
+    try:
+        default_mapping = {
+            "row_start": 8,
+
+            "spk_rule": "^RPI-MMG-\\d{4}-\\d{5}$",
+
+            "columns": {
+                "spk": "F",
+                "no_mc": "C",
+                "nama_produk": "D",
+                "warna": "E"
+            },
+
+            "shift_columns": {
+                "S1": { "weight": "N", "ct": "H", "cavity": "S", "qty": "AF" },
+                "S2": { "weight": "O", "ct": "I", "cavity": "T", "qty": "AG" },
+                "S3": { "weight": "P", "ct": "J", "cavity": "U", "qty": "AH" }
+            },
+
+            "downtime": {
+                "mold": {
+                "S1": { "minute": "HD", "note": "HE" },
+                "S2": { "minute": "JH", "note": "JI" },
+                "S3": { "minute": "LL", "note": "LM" }
+                },
+                "machine": {
+                "S1": { "minute": "HH", "note": "HI" },
+                "S2": { "minute": "JL", "note": "JM" },
+                "S3": { "minute": "LP", "note": "LQ" }
+                },
+                "LISTRIK": {
+                "S1": { "minute": "HL", "note": "HM" },
+                "S2": { "minute": "JP", "note": "JQ" },
+                "S3": { "minute": "LT", "note": "LU" }
+                },
+                "OPERATOR": {
+                "S1": { "minute": "HP", "note": "HQ" },
+                "S2": { "minute": "JT", "note": "JU" },
+                "S3": { "minute": "LX", "note": "LY" }
+                },
+                "BAHAN": {
+                "S1": { "minute": "HT", "note": "HU" },
+                "S2": { "minute": "JX", "note": "JY" },
+                "S3": { "minute": "MB", "note": "MC" }
+                },
+                "STANDBY": {
+                "S1": { "minute": "HX", "note": "HY" },
+                "S2": { "minute": "KB", "note": "KC" },
+                "S3": { "minute": "MF", "note": "MG" }
+                },
+                "WARNA": {
+                "S1": { "minute": "IB", "note": "IC" },
+                "S2": { "minute": "KF", "note": "KG" },
+                "S3": { "minute": "MJ", "note": "MK" }
+                },
+                "SETTER": {
+                "S1": { "minute": "IF", "note": "IG" },
+                "S2": { "minute": "KJ", "note": "KK" },
+                "S3": { "minute": "MN", "note": "MO" }
+                },
+                "EVALUASI QC": {
+                "S1": { "minute": "IJ", "note": "IK" },
+                "S2": { "minute": "KN", "note": "KO" },
+                "S3": { "minute": "MR", "note": "MS" }
+                },
+                "SETUP": {
+                "S1": { "minute": "IN", "note": "IO" },
+                "S2": { "minute": "KR", "note": "KS" },
+                "S3": { "minute": "MV", "note": "MW" }
+                },
+                "TROUBLESHOOTING": {
+                "S1": { "minute": "IR", "note": "IS" },
+                "S2": { "minute": "KV", "note": "KW" },
+                "S3": { "minute": "MZ", "note": "NA" }
+                },
+                "LIBUR": {
+                "S1": { "minute": "IV", "note": "IW" },
+                "S2": { "minute": "KZ", "note": "LA" },
+                "S3": { "minute": "ND", "note": "NE" }
+                },
+                "LAIN-LAIN": {
+                "S1": { "minute": "IZ", "note": "JA" },
+                "S2": { "minute": "LD", "note": "LE" },
+                "S3": { "minute": "NH", "note": "NI" }
+                }
+            },
+
+            "reject": {
+                "S1": [
+                { "reason": "WASTE SISIRAN", "weight": "AS", "note": "SISIRAN" },
+                { "reason": "WASTE INJECTION", "weight": "AU", "note": "SAPUAN" },
+                { "reason": "TIDAK JADI", "weight": "AW", "note": "BLENDING" },
+                { "reason": "BINTIK HITAM", "weight": "AY", "note": "BINTIK HITAM" },
+                { "reason": "TIDAK JADI", "weight": "BA", "note": "LENGKET" },
+                { "reason": "TIDAK JADI", "weight": "BC", "note": "KROWAK" },
+                { "reason": "TIDAK JADI", "weight": "BE", "note": "GATE LOBANG" },
+                { "reason": "TIDAK JADI", "weight": "BG", "note": "GOSONG" },
+                { "reason": "TIDAK JADI", "weight": "BI", "note": "GELOMBANG" },
+                { "reason": "TIDAK JADI", "weight": "BK", "note": "RING MENYEMPIT" },
+                { "reason": "TIDAK JADI", "weight": "BM", "note": "SNAP MELIPAT" },
+                { "reason": "TIDAK JADI", "weight": "BQ", "note": "SOBEK" },
+                { "reason": "TIDAK JADI", "weight": "BU", "note": "LAIN-LAIN" },
+                { "reason": "TIDAK JADI", "weight": "BW", "note": "FLASH" },
+                { "reason": "WARNA", "weight": "BY", "note": "WARNA" },
+                { "reason": "WASTE SAMPLE QC", "weight": "CA", "note": "SAMPLE QC" },
+                { "reason": "WASTE RUNNER", "weight": "CC", "note": "RUNNER" },
+                { "reason": "WASTE INJECTION", "weight": "CE", "note": "TRIAL" }
+                ],
+
+                "S2": [
+                { "reason": "WASTE SISIRAN", "weight": "CN", "note": "SISIRAN" },
+                { "reason": "WASTE INJECTION", "weight": "CP", "note": "SAPUAN" },
+                { "reason": "TIDAK JADI", "weight": "CR", "note": "BLENDING" },
+                { "reason": "BINTIK HITAM", "weight": "CT", "note": "BINTIK HITAM" },
+                { "reason": "TIDAK JADI", "weight": "CV", "note": "LENGKET" },
+                { "reason": "TIDAK JADI", "weight": "CX", "note": "KROWAK" },
+                { "reason": "TIDAK JADI", "weight": "CZ", "note": "GATE LOBANG" },
+                { "reason": "TIDAK JADI", "weight": "DB", "note": "GOSONG" },
+                { "reason": "TIDAK JADI", "weight": "DD", "note": "GELOMBANG" },
+                { "reason": "TIDAK JADI", "weight": "DF", "note": "RING MENYEMPIT" },
+                { "reason": "TIDAK JADI", "weight": "DH", "note": "SNAP MELIPAT" },
+                { "reason": "TIDAK JADI", "weight": "DL", "note": "SOBEK" },
+                { "reason": "TIDAK JADI", "weight": "DP", "note": "LAIN-LAIN" },
+                { "reason": "TIDAK JADI", "weight": "DR", "note": "FLASH" },
+                { "reason": "WARNA", "weight": "DT", "note": "WARNA" },
+                { "reason": "WASTE SAMPLE QC", "weight": "DV", "note": "SAMPLE QC" },
+                { "reason": "WASTE RUNNER", "weight": "DX", "note": "RUNNER" },
+                { "reason": "WASTE INJECTION", "weight": "DZ", "note": "TRIAL" }
+                ],
+
+                "S3": [
+                { "reason": "WASTE SISIRAN", "weight": "EI", "note": "SISIRAN" },
+                { "reason": "WASTE INJECTION", "weight": "EK", "note": "SAPUAN" },
+                { "reason": "TIDAK JADI", "weight": "EM", "note": "BLENDING" },
+                { "reason": "BINTIK HITAM", "weight": "EO", "note": "BINTIK HITAM" },
+                { "reason": "TIDAK JADI", "weight": "EQ", "note": "LENGKET" },
+                { "reason": "TIDAK JADI", "weight": "ES", "note": "KROWAK" },
+                { "reason": "TIDAK JADI", "weight": "EU", "note": "GATE LOBANG" },
+                { "reason": "TIDAK JADI", "weight": "EW", "note": "GOSONG" },
+                { "reason": "TIDAK JADI", "weight": "EY", "note": "GELOMBANG" },
+                { "reason": "TIDAK JADI", "weight": "FA", "note": "RING MENYEMPIT" },
+                { "reason": "TIDAK JADI", "weight": "FC", "note": "SNAP MELIPAT" },
+                { "reason": "TIDAK JADI", "weight": "FG", "note": "SOBEK" },
+                { "reason": "TIDAK JADI", "weight": "FK", "note": "LAIN-LAIN" },
+                { "reason": "TIDAK JADI", "weight": "FM", "note": "FLASH" },
+                { "reason": "WARNA", "weight": "FO", "note": "WARNA" },
+                { "reason": "WASTE SAMPLE QC", "weight": "FQ", "note": "SAMPLE QC" },
+                { "reason": "WASTE RUNNER", "weight": "FS", "note": "RUNNER" },
+                { "reason": "WASTE INJECTION", "weight": "FU", "note": "TRIAL" }
+                ]
+            }
+        }
+
+        
+        with open("excell_mapping.json", "w", encoding="utf-8") as f:
+            json.dump(default_mapping, f, indent=2, ensure_ascii=False)
+        
+        return jsonify({
+            "status": "ok",
+            "message": "Mapping reset to default"
+        })
+    
+    except Exception as e:
+        return jsonify({"status": "error", "message": str(e)}), 500
+ 
+
 # ==================== HISTORY ENDPOINTS ====================
 
 @app.route("/api/history", methods=["GET"])
@@ -255,3 +472,44 @@ def api_save_current_history():
 
 if __name__ == "__main__":
     app.run(debug=True)
+# ==================== MODEL STATS ENDPOINT ====================
+
+@app.route("/api/model-stats", methods=["GET"])
+def api_model_stats():
+    """Get smart model statistics per produk"""
+    try:
+        stats = get_model_stats()
+        return jsonify({
+            "status": "ok",
+            "count": len(stats),
+            "data": stats
+        })
+    except Exception as e:
+        return jsonify({"status": "error", "message": str(e)}), 500
+
+@app.route("/api/model-stats/rebuild", methods=["POST"])
+def api_model_rebuild():
+    """Rebuild model dari seluruh history yang ada"""
+    try:
+        import os
+        if not os.path.exists("database/history.json"):
+            return jsonify({"status": "error", "message": "History kosong"}), 400
+        
+        with open("database/history.json", "r", encoding="utf-8") as f:
+            history = json.load(f)
+        
+        total_items = 0
+        for entry in history:
+            items = entry.get("input_data", [])
+            if items:
+                update_model_from_items(items)
+                total_items += len(items)
+        
+        return jsonify({
+            "status": "ok",
+            "message": f"Model dibangun ulang dari {len(history)} run, {total_items} items"
+        })
+    except Exception as e:
+        return jsonify({"status": "error", "message": str(e)}), 500
+
+# ==================== END MODEL STATS ENDPOINT ====================

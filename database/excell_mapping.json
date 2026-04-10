@@ -86,8 +86,8 @@
 
   "reject": {
     "S1": [
-      { "reason": "WASTE", "weight": "AS", "note": "SISIRAN" },
-      { "reason": "WASTE", "weight": "AU", "note": "SAPUAN" },
+      { "reason": "WASTE SISIRAN", "weight": "AS", "note": "SISIRAN" },
+      { "reason": "WASTE INJECTION", "weight": "AU", "note": "SAPUAN" },
       { "reason": "TIDAK JADI", "weight": "AW", "note": "BLENDING" },
       { "reason": "BINTIK HITAM", "weight": "AY", "note": "BINTIK HITAM" },
       { "reason": "TIDAK JADI", "weight": "BA", "note": "LENGKET" },
@@ -101,16 +101,16 @@
       { "reason": "TIDAK JADI", "weight": "BU", "note": "LAIN-LAIN" },
       { "reason": "TIDAK JADI", "weight": "BW", "note": "FLASH" },
       { "reason": "WARNA", "weight": "BY", "note": "WARNA" },
-      { "reason": "WASTE", "weight": "CA", "note": "SAMPLE QC" },
-      { "reason": "WASTE", "weight": "CC", "note": "RUNNER" },
-      { "reason": "WASTE", "weight": "CE", "note": "TRIAL" }
+      { "reason": "WASTE SAMPLE QC", "weight": "CA", "note": "SAMPLE QC" },
+      { "reason": "WASTE RUNNER", "weight": "CC", "note": "RUNNER" },
+      { "reason": "WASTE INJECTION", "weight": "CE", "note": "TRIAL" }
     ],
 
     "S2": [
-      { "reason": "WASTE", "weight": "CN", "note": "SISIRAN" },
-      { "reason": "WASTE", "weight": "CP", "note": "SAPUAN" },
+      { "reason": "WASTE SISIRAN", "weight": "CN", "note": "SISIRAN" },
+      { "reason": "WASTE INJECTION", "weight": "CP", "note": "SAPUAN" },
       { "reason": "TIDAK JADI", "weight": "CR", "note": "BLENDING" },
-      { "reason": "BINTIK HITAM", "weight": "CT", "note": "" },
+      { "reason": "BINTIK HITAM", "weight": "CT", "note": "BINTIK HITAM" },
       { "reason": "TIDAK JADI", "weight": "CV", "note": "LENGKET" },
       { "reason": "TIDAK JADI", "weight": "CX", "note": "KROWAK" },
       { "reason": "TIDAK JADI", "weight": "CZ", "note": "GATE LOBANG" },
@@ -121,17 +121,17 @@
       { "reason": "TIDAK JADI", "weight": "DL", "note": "SOBEK" },
       { "reason": "TIDAK JADI", "weight": "DP", "note": "LAIN-LAIN" },
       { "reason": "TIDAK JADI", "weight": "DR", "note": "FLASH" },
-      { "reason": "WARNA", "weight": "DT", "note": "" },
-      { "reason": "WASTE", "weight": "DV", "note": "SAMPLE QC" },
-      { "reason": "WASTE", "weight": "DX", "note": "RUNNER" },
-      { "reason": "WASTE", "weight": "DZ", "note": "TRIAL" }
+      { "reason": "WARNA", "weight": "DT", "note": "WARNA" },
+      { "reason": "WASTE SAMPLE QC", "weight": "DV", "note": "SAMPLE QC" },
+      { "reason": "WASTE RUNNER", "weight": "DX", "note": "RUNNER" },
+      { "reason": "WASTE INJECTION", "weight": "DZ", "note": "TRIAL" }
     ],
 
     "S3": [
-      { "reason": "WASTE", "weight": "EI", "note": "SISIRAN" },
-      { "reason": "WASTE", "weight": "EK", "note": "SAPUAN" },
+      { "reason": "WASTE SISIRAN", "weight": "EI", "note": "SISIRAN" },
+      { "reason": "WASTE INJECTION", "weight": "EK", "note": "SAPUAN" },
       { "reason": "TIDAK JADI", "weight": "EM", "note": "BLENDING" },
-      { "reason": "BINTIK HITAM", "weight": "EO", "note": "" },
+      { "reason": "BINTIK HITAM", "weight": "EO", "note": "BINTIK HITAM" },
       { "reason": "TIDAK JADI", "weight": "EQ", "note": "LENGKET" },
       { "reason": "TIDAK JADI", "weight": "ES", "note": "KROWAK" },
       { "reason": "TIDAK JADI", "weight": "EU", "note": "GATE LOBANG" },
@@ -142,10 +142,10 @@
       { "reason": "TIDAK JADI", "weight": "FG", "note": "SOBEK" },
       { "reason": "TIDAK JADI", "weight": "FK", "note": "LAIN-LAIN" },
       { "reason": "TIDAK JADI", "weight": "FM", "note": "FLASH" },
-      { "reason": "WARNA", "weight": "FO", "note": "" },
-      { "reason": "WASTE", "weight": "FQ", "note": "SAMPLE QC" },
-      { "reason": "WASTE", "weight": "FS", "note": "RUNNER" },
-      { "reason": "WASTE", "weight": "FU", "note": "TRIAL" }
+      { "reason": "WARNA", "weight": "FO", "note": "WARNA" },
+      { "reason": "WASTE SAMPLE QC", "weight": "FQ", "note": "SAMPLE QC" },
+      { "reason": "WASTE RUNNER", "weight": "FS", "note": "RUNNER" },
+      { "reason": "WASTE INJECTION", "weight": "FU", "note": "TRIAL" }
     ]
   }
 }

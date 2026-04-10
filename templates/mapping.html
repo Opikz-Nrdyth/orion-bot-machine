@@ -1,0 +1,761 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Orion Bot - Excel Mapping Manager</title>
+    <link
+      rel="icon"
+      type="image/x-icon"
+      href="https://orion.mmmplas.id/images/mmm-icon.png"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"
+      defer
+    ></script>
+
+    <style>
+      [x-cloak] {
+        display: none !important;
+      }
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #f8fafc;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #cbd5e1;
+        border-radius: 10px;
+      }
+      .tab-btn {
+        border-bottom: 3px solid transparent;
+        transition: all 0.3s;
+      }
+      .tab-btn.active {
+        border-bottom-color: #4f46e5;
+        color: #4f46e5;
+      }
+    </style>
+  </head>
+
+  <body class="bg-[#f3f7fa] font-sans text-slate-900">
+    <div
+      class="max-w-7xl mx-auto py-8 px-4"
+      x-data="mappingManager()"
+      x-init="initPage()"
+      x-cloak
+    >
+      <!-- Header -->
+      <div
+        class="flex flex-col md:flex-row items-center justify-between mb-8 gap-4"
+      >
+        <div class="flex items-center gap-3">
+          <div
+            class="bg-indigo-600 p-2.5 rounded-xl shadow-lg shadow-indigo-200"
+          >
+            <svg
+              width="32"
+              height="32"
+              viewBox="0 0 24 24"
+              fill="white"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M3 3h18v2H3V3zm0 4h18v2H3V7zm0 4h18v2H3v-2zm0 4h18v2H3v-2zm0 4h18v2H3v-2z"
+              />
+            </svg>
+          </div>
+          <div>
+            <h1
+              class="text-2xl font-black text-slate-800 tracking-tight leading-none"
+            >
+              EXCEL MAPPING MANAGER
+            </h1>
+            <p
+              class="text-indigo-600 font-bold text-xs tracking-[0.2em] uppercase"
+            >
+              Configure without coding
+            </p>
+          </div>
+        </div>
+
+        <div class="flex gap-3 items-center">
+          <!-- Loading Indicator -->
+          <div
+            x-show="isLoading"
+            class="flex items-center gap-2 bg-blue-100 text-blue-700 px-4 py-2 rounded-lg"
+          >
+            <div class="animate-spin">⟳</div>
+            <span class="font-bold">Loading mapping...</span>
+          </div>
+
+          <a
+            href="/"
+            class="bg-slate-600 hover:bg-slate-700 text-white font-bold py-3 px-4 rounded-xl transition-all"
+          >
+            ← Back to Bot
+          </a>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="flex gap-4 mb-8 border-b border-slate-200 flex-wrap">
+        <button
+          @click="currentTab = 'basic'"
+          :class="currentTab === 'basic' ? 'active' : ''"
+          class="tab-btn px-4 py-3 font-bold text-slate-600 hover:text-indigo-600"
+        >
+          📋 Basic Columns
+        </button>
+        <button
+          @click="currentTab = 'shifts'"
+          :class="currentTab === 'shifts' ? 'active' : ''"
+          class="tab-btn px-4 py-3 font-bold text-slate-600 hover:text-indigo-600"
+        >
+          ⏰ Shift Columns
+        </button>
+        <button
+          @click="currentTab = 'downtime'"
+          :class="currentTab === 'downtime' ? 'active' : ''"
+          class="tab-btn px-4 py-3 font-bold text-slate-600 hover:text-indigo-600"
+        >
+          🕐 Downtime
+        </button>
+        <button
+          @click="currentTab = 'reject'"
+          :class="currentTab === 'reject' ? 'active' : ''"
+          class="tab-btn px-4 py-3 font-bold text-slate-600 hover:text-indigo-600"
+        >
+          ❌ Reject Types
+        </button>
+        <button
+          @click="currentTab = 'advanced'"
+          :class="currentTab === 'advanced' ? 'active' : ''"
+          class="tab-btn px-4 py-3 font-bold text-slate-600 hover:text-indigo-600"
+        >
+          ⚙️ Advanced
+        </button>
+      </div>
+
+      <!-- TAB 1: Basic Columns -->
+      <div x-show="currentTab === 'basic'" class="space-y-6">
+        <div class="bg-white rounded-2xl shadow-lg border border-slate-200 p-6">
+          <h2 class="text-lg font-bold text-slate-700 mb-6">
+            Basic Columns Configuration
+          </h2>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label class="text-sm font-bold text-slate-600 mb-2 block"
+                >Row Start</label
+              >
+              <input
+                type="number"
+                x-model.number="mapping.row_start"
+                class="w-full px-4 py-2 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none"
+              />
+              <p class="text-xs text-slate-500 mt-1">
+                Data starts from which row?
+              </p>
+            </div>
+
+            <div>
+              <label class="text-sm font-bold text-slate-600 mb-2 block"
+                >SPK Rule (Regex)</label
+              >
+              <input
+                type="text"
+                x-model="mapping.spk_rule"
+                class="w-full px-4 py-2 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none"
+              />
+              <p class="text-xs text-slate-500 mt-1">SPK format validation</p>
+            </div>
+          </div>
+
+          <div class="mt-8">
+            <h3 class="font-bold text-slate-700 mb-4">Column Letters</h3>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+              <div>
+                <label class="text-sm font-bold text-slate-600 mb-2 block"
+                  >SPK Column</label
+                >
+                <input
+                  type="text"
+                  x-model="mapping.columns.spk"
+                  placeholder="F"
+                  class="w-full px-4 py-2 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none uppercase"
+                />
+              </div>
+              <div>
+                <label class="text-sm font-bold text-slate-600 mb-2 block"
+                  >MC Column</label
+                >
+                <input
+                  type="text"
+                  x-model="mapping.columns.no_mc"
+                  placeholder="C"
+                  class="w-full px-4 py-2 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none uppercase"
+                />
+              </div>
+              <div>
+                <label class="text-sm font-bold text-slate-600 mb-2 block"
+                  >Produk Column</label
+                >
+                <input
+                  type="text"
+                  x-model="mapping.columns.nama_produk"
+                  placeholder="D"
+                  class="w-full px-4 py-2 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none uppercase"
+                />
+              </div>
+              <div>
+                <label class="text-sm font-bold text-slate-600 mb-2 block"
+                  >Warna Column</label
+                >
+                <input
+                  type="text"
+                  x-model="mapping.columns.warna"
+                  placeholder="E"
+                  class="w-full px-4 py-2 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none uppercase"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: Shift Columns -->
+      <div x-show="currentTab === 'shifts'" class="space-y-6">
+        <div class="bg-white rounded-2xl shadow-lg border border-slate-200 p-6">
+          <h2 class="text-lg font-bold text-slate-700 mb-6">
+            Shift Columns Configuration
+          </h2>
+
+          <template
+            x-for="(shift_name, idx) in ['S1', 'S2', 'S3']"
+            :key="shift_name"
+          >
+            <div
+              class="mb-8 p-4 bg-slate-50 rounded-lg border border-slate-200"
+            >
+              <h3 class="font-bold text-slate-700 mb-4">
+                <span x-text="'Shift ' + (idx + 1)"></span>
+                <span x-text="'(' + shift_name + ')'"></span>
+              </h3>
+
+              <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <div>
+                  <label class="text-sm font-bold text-slate-600 mb-2 block"
+                    >Weight</label
+                  >
+                  <input
+                    type="text"
+                    x-model="mapping.shift_columns[shift_name].weight"
+                    class="w-full px-4 py-2 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none uppercase"
+                  />
+                </div>
+                <div>
+                  <label class="text-sm font-bold text-slate-600 mb-2 block"
+                    >CT</label
+                  >
+                  <input
+                    type="text"
+                    x-model="mapping.shift_columns[shift_name].ct"
+                    class="w-full px-4 py-2 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none uppercase"
+                  />
+                </div>
+                <div>
+                  <label class="text-sm font-bold text-slate-600 mb-2 block"
+                    >Cavity</label
+                  >
+                  <input
+                    type="text"
+                    x-model="mapping.shift_columns[shift_name].cavity"
+                    class="w-full px-4 py-2 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none uppercase"
+                  />
+                </div>
+                <div>
+                  <label class="text-sm font-bold text-slate-600 mb-2 block"
+                    >QTY</label
+                  >
+                  <input
+                    type="text"
+                    x-model="mapping.shift_columns[shift_name].qty"
+                    class="w-full px-4 py-2 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none uppercase"
+                  />
+                </div>
+              </div>
+            </div>
+          </template>
+        </div>
+      </div>
+
+      <!-- TAB 3: Downtime -->
+      <div x-show="currentTab === 'downtime'" class="space-y-6">
+        <div class="bg-white rounded-2xl shadow-lg border border-slate-200 p-6">
+          <div class="flex justify-between items-center mb-6">
+            <h2 class="text-lg font-bold text-slate-700">
+              Downtime Columns Configuration
+            </h2>
+            <button
+              @click="addDowntimeReason()"
+              class="bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded-lg transition-all"
+            >
+              Add Reason
+            </button>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+              <thead class="bg-slate-100 border-b border-slate-200">
+                <tr>
+                  <th class="px-4 py-3 text-left font-bold text-slate-600">
+                    Reason
+                  </th>
+                  <th class="px-4 py-3 text-left font-bold text-slate-600">
+                    S1 Minute
+                  </th>
+                  <th class="px-4 py-3 text-left font-bold text-slate-600">
+                    S1 Note
+                  </th>
+                  <th class="px-4 py-3 text-left font-bold text-slate-600">
+                    S2 Minute
+                  </th>
+                  <th class="px-4 py-3 text-left font-bold text-slate-600">
+                    S2 Note
+                  </th>
+                  <th class="px-4 py-3 text-left font-bold text-slate-600">
+                    S3 Minute
+                  </th>
+                  <th class="px-4 py-3 text-left font-bold text-slate-600">
+                    S3 Note
+                  </th>
+                  <th class="px-4 py-3 text-center font-bold text-slate-600">
+                    Action
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <template
+                  x-for="(dt_data, reason) in mapping.downtime"
+                  :key="reason"
+                >
+                  <tr class="border-b border-slate-200 hover:bg-slate-50">
+                    <td class="px-4 py-3 font-bold">
+                      <input
+                        type="text"
+                        x-model="reason"
+                        @change="updateDowntimeKey(reason, $event.target.value)"
+                        class="w-32 px-2 py-1 border border-slate-200 rounded"
+                      />
+                    </td>
+                    <td class="px-4 py-3">
+                      <input
+                        type="text"
+                        x-model="mapping.downtime[reason].S1.minute"
+                        class="w-20 px-2 py-1 border border-slate-200 rounded uppercase"
+                      />
+                    </td>
+                    <td class="px-4 py-3">
+                      <input
+                        type="text"
+                        x-model="mapping.downtime[reason].S1.note"
+                        class="w-20 px-2 py-1 border border-slate-200 rounded uppercase"
+                      />
+                    </td>
+                    <td class="px-4 py-3">
+                      <input
+                        type="text"
+                        x-model="mapping.downtime[reason].S2.minute"
+                        class="w-20 px-2 py-1 border border-slate-200 rounded uppercase"
+                      />
+                    </td>
+                    <td class="px-4 py-3">
+                      <input
+                        type="text"
+                        x-model="mapping.downtime[reason].S2.note"
+                        class="w-20 px-2 py-1 border border-slate-200 rounded uppercase"
+                      />
+                    </td>
+                    <td class="px-4 py-3">
+                      <input
+                        type="text"
+                        x-model="mapping.downtime[reason].S3.minute"
+                        class="w-20 px-2 py-1 border border-slate-200 rounded uppercase"
+                      />
+                    </td>
+                    <td class="px-4 py-3">
+                      <input
+                        type="text"
+                        x-model="mapping.downtime[reason].S3.note"
+                        class="w-20 px-2 py-1 border border-slate-200 rounded uppercase"
+                      />
+                    </td>
+                    <td class="px-4 py-3 text-center">
+                      <button
+                        @click="deleteDowntimeReason(reason)"
+                        class="bg-red-500 hover:bg-red-600 text-white font-bold py-1 px-2 rounded text-xs"
+                      >
+                        Del
+                      </button>
+                    </td>
+                  </tr>
+                </template>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: Reject Types -->
+      <div x-show="currentTab === 'reject'" class="space-y-6">
+        <div class="bg-white rounded-2xl shadow-lg border border-slate-200 p-6">
+          <h2 class="text-lg font-bold text-slate-700 mb-6">
+            Reject Types Configuration
+          </h2>
+
+          <template x-for="(reject_data, shift) in mapping.reject" :key="shift">
+            <div class="mb-8">
+              <div class="flex justify-between items-center mb-4">
+                <h3
+                  class="font-bold text-slate-700"
+                  x-text="'Shift: ' + shift.replace('S', '') + ' (' + shift + ')'"
+                ></h3>
+                <button
+                  @click="addRejectType(shift)"
+                  class="bg-green-500 hover:bg-green-600 text-white font-bold py-1 px-3 rounded text-sm"
+                >
+                  Add Type
+                </button>
+              </div>
+
+              <div class="overflow-x-auto">
+                <table class="w-full text-sm">
+                  <thead class="bg-slate-100 border-b border-slate-200">
+                    <tr>
+                      <th class="px-4 py-3 text-left font-bold text-slate-600">
+                        Reason
+                      </th>
+                      <th class="px-4 py-3 text-left font-bold text-slate-600">
+                        Weight Column
+                      </th>
+                      <th class="px-4 py-3 text-left font-bold text-slate-600">
+                        Note
+                      </th>
+                      <th
+                        class="px-4 py-3 text-center font-bold text-slate-600"
+                      >
+                        Action
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <template x-for="(reject, idx) in reject_data" :key="idx">
+                      <tr class="border-b border-slate-200 hover:bg-slate-50">
+                        <td class="px-4 py-3">
+                          <input
+                            type="text"
+                            x-model="mapping.reject[shift][idx].reason"
+                            class="w-full px-2 py-1 border border-slate-200 rounded"
+                          />
+                        </td>
+                        <td class="px-4 py-3">
+                          <input
+                            type="text"
+                            x-model="mapping.reject[shift][idx].weight"
+                            class="w-20 px-2 py-1 border border-slate-200 rounded uppercase"
+                          />
+                        </td>
+                        <td class="px-4 py-3">
+                          <input
+                            type="text"
+                            x-model="mapping.reject[shift][idx].note"
+                            class="w-full px-2 py-1 border border-slate-200 rounded"
+                          />
+                        </td>
+                        <td class="px-4 py-3 text-center">
+                          <button
+                            @click="deleteRejectType(shift, idx)"
+                            class="bg-red-500 hover:bg-red-600 text-white font-bold py-1 px-2 rounded text-xs"
+                          >
+                            🗑️ Delete
+                          </button>
+                        </td>
+                      </tr>
+                    </template>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </template>
+        </div>
+      </div>
+
+      <!-- TAB 5: Advanced -->
+      <div x-show="currentTab === 'advanced'" class="space-y-6">
+        <div class="bg-white rounded-2xl shadow-lg border border-slate-200 p-6">
+          <h2 class="text-lg font-bold text-slate-700 mb-6">
+            Advanced Options
+          </h2>
+
+          <div class="space-y-4">
+            <div>
+              <h3 class="font-bold text-slate-700 mb-2">Raw JSON Editor</h3>
+              <p class="text-sm text-slate-600 mb-3">
+                Edit raw JSON if needed:
+              </p>
+              <textarea
+                x-model="rawJson"
+                class="w-full h-80 px-4 py-2 border border-slate-200 rounded-lg font-mono text-xs focus:ring-2 focus:ring-indigo-500 outline-none"
+              ></textarea>
+              <button
+                @click="applyRawJson()"
+                class="mt-3 bg-amber-500 hover:bg-amber-600 text-white font-bold py-2 px-4 rounded-lg transition-all"
+              >
+                Apply Raw JSON
+              </button>
+            </div>
+
+            <div>
+              <h3 class="font-bold text-slate-700 mb-3">Preset Actions</h3>
+              <button
+                @click="downloadMapping()"
+                class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded-lg mr-2"
+              >
+                📥 Download JSON
+              </button>
+              <button
+                @click="resetToDefault()"
+                class="bg-slate-500 hover:bg-slate-600 text-white font-bold py-2 px-4 rounded-lg"
+              >
+                🔄 Reset to Default
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="fixed bottom-8 right-8 flex gap-3">
+        <button
+          @click="saveMapping()"
+          class="bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-6 rounded-full shadow-lg transition-all flex items-center gap-2"
+        >
+          ✅ Save Changes
+        </button>
+      </div>
+
+      <!-- Status Message -->
+      <div
+        x-show="statusMessage"
+        :class="statusType === 'success' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'"
+        class="fixed top-8 right-8 px-6 py-3 rounded-lg font-bold shadow-lg"
+      >
+        <span x-text="statusMessage"></span>
+      </div>
+    </div>
+
+    <script>
+      function mappingManager() {
+        return {
+          currentTab: "basic",
+          mapping: {
+            row_start: 8,
+            spk_rule: "^RPI-MMG-\\d{4}-\\d{5}$",
+            columns: {
+              spk: "F",
+              no_mc: "C",
+              nama_produk: "D",
+              warna: "E",
+            },
+            shift_columns: {
+              S1: { weight: "N", ct: "H", cavity: "S", qty: "AF" },
+              S2: { weight: "O", ct: "I", cavity: "T", qty: "AG" },
+              S3: { weight: "P", ct: "J", cavity: "U", qty: "AH" },
+            },
+            downtime: {},
+            reject: {},
+          },
+          rawJson: "",
+          statusMessage: "",
+          statusType: "success",
+          isLoading: true,
+
+          async initPage() {
+            console.log("🚀 Initializing Mapping Manager...");
+            this.isLoading = true;
+            await this.loadMapping();
+            this.isLoading = false;
+          },
+
+          async loadMapping() {
+            try {
+              console.log("🔄 Loading mapping from API...");
+              const response = await fetch("/api/mapping/load");
+
+              if (!response.ok) {
+                throw new Error(
+                  `HTTP ${response.status}: ${response.statusText}`,
+                );
+              }
+
+              const data = await response.json();
+              console.log("📨 API Response:", data);
+
+              if (data.status === "ok" && data.data) {
+                // Deep copy untuk avoid reference issues
+                this.mapping = JSON.parse(JSON.stringify(data.data));
+                this.rawJson = JSON.stringify(this.mapping, null, 2);
+                console.log("✅ Mapping loaded successfully:", this.mapping);
+                this.showStatus(
+                  "✅ Mapping loaded from excell_mapping.json",
+                  "success",
+                );
+              } else if (data.status === "error") {
+                throw new Error(data.message || "Failed to load mapping");
+              } else {
+                console.warn("⚠️ Unexpected response:", data);
+                this.showStatus(
+                  "⚠️ Using default mapping structure",
+                  "success",
+                );
+              }
+            } catch (e) {
+              console.error("❌ Load mapping error:", e);
+              this.showStatus(
+                "⚠️ Failed to load mapping, using defaults: " + e.message,
+                "error",
+              );
+              // Keep default mapping structure
+            }
+          },
+
+          async saveMapping() {
+            try {
+              const response = await fetch("/api/mapping/save", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(this.mapping),
+              });
+              const data = await response.json();
+              if (data.status === "ok") {
+                this.showStatus("✅ Mapping saved successfully!", "success");
+                this.rawJson = JSON.stringify(this.mapping, null, 2);
+              } else {
+                this.showStatus("Error: " + data.message, "error");
+              }
+            } catch (e) {
+              this.showStatus("Error saving: " + e.message, "error");
+            }
+          },
+
+          applyRawJson() {
+            try {
+              const parsed = JSON.parse(this.rawJson);
+              this.mapping = parsed;
+              this.showStatus("✅ JSON applied successfully!", "success");
+            } catch (e) {
+              this.showStatus("Invalid JSON: " + e.message, "error");
+            }
+          },
+
+          downloadMapping() {
+            const json = JSON.stringify(this.mapping, null, 2);
+            const blob = new Blob([json], { type: "application/json" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "excell_mapping.json";
+            a.click();
+            URL.revokeObjectURL(url);
+            this.showStatus("✅ Downloaded excell_mapping.json", "success");
+          },
+
+          resetToDefault() {
+            if (confirm("Reset to default mapping? This cannot be undone!")) {
+              location.reload();
+            }
+          },
+
+          showStatus(msg, type) {
+            this.statusMessage = msg;
+            this.statusType = type;
+            setTimeout(() => {
+              this.statusMessage = "";
+            }, 3000);
+          },
+
+          // ========== DOWNTIME FUNCTIONS ==========
+          addDowntimeReason() {
+            const name = prompt(
+              "Enter downtime reason name (e.g., NEW_REASON):",
+            );
+            if (!name) return;
+
+            if (this.mapping.downtime[name]) {
+              this.showStatus("⚠️ Reason already exists!", "error");
+              return;
+            }
+
+            this.mapping.downtime[name] = {
+              S1: { minute: "XX", note: "YY" },
+              S2: { minute: "XX", note: "YY" },
+              S3: { minute: "XX", note: "YY" },
+            };
+            this.showStatus(`✅ Added downtime reason: ${name}`, "success");
+          },
+
+          deleteDowntimeReason(reason) {
+            if (confirm(`Delete downtime reason "${reason}"?`)) {
+              delete this.mapping.downtime[reason];
+              this.showStatus(
+                `✅ Deleted downtime reason: ${reason}`,
+                "success",
+              );
+            }
+          },
+
+          updateDowntimeKey(oldKey, newKey) {
+            if (oldKey === newKey) return;
+            if (this.mapping.downtime[newKey]) {
+              this.showStatus("⚠️ Name already exists!", "error");
+              return;
+            }
+
+            this.mapping.downtime[newKey] = this.mapping.downtime[oldKey];
+            delete this.mapping.downtime[oldKey];
+            this.showStatus(`✅ Renamed: ${oldKey} → ${newKey}`, "success");
+          },
+
+          // ========== REJECT FUNCTIONS ==========
+          addRejectType(shift) {
+            const reason = prompt("Enter reject reason (e.g., NEW_REJECT):");
+            if (!reason) return;
+
+            const weightCol = prompt("Enter weight column (e.g., BX):");
+            if (!weightCol) return;
+
+            const note = prompt("Enter note (e.g., Description):");
+
+            this.mapping.reject[shift].push({
+              reason: reason,
+              weight: weightCol.toUpperCase(),
+              note: note || "",
+            });
+            this.showStatus(`✅ Added reject type: ${reason}`, "success");
+          },
+
+          deleteRejectType(shift, idx) {
+            const reason = this.mapping.reject[shift][idx].reason;
+            if (confirm(`Delete reject type "${reason}"?`)) {
+              this.mapping.reject[shift].splice(idx, 1);
+              this.showStatus(`✅ Deleted reject type: ${reason}`, "success");
+            }
+          },
+        };
+      }
+    </script>
+  </body>
+</html>

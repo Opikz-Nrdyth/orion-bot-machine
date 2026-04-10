@@ -3,6 +3,7 @@ import pandas as pd
 import json
 import re
 from openpyxl import load_workbook   # <-- WAJIB ADA DI ATAS
+from model_data import enrich_items_with_warnings, update_model_from_items
 
 
 def load_mapping():
@@ -92,44 +93,49 @@ def extract_excel(file_path, sheet_name, shift, tanggal, shift_head, qc):
             if pd.isna(weight_raw) or weight_raw == 0:
                 continue
 
-            if reason not in merged:
-                merged[reason] = {"reason": reason, "weight": 0.0, "note": ""}
-
-            merged[reason]["weight"] = weight_raw
-
             default_note = r["note"]
 
-            
             if default_note.upper() == "LAIN-LAIN":
                 cell_address = f"{r['weight']}{row}"
                 comment_obj = ws[cell_address].comment
 
                 if comment_obj:
                     raw_comment = comment_obj.text.strip()
-
-                    # hapus username "xxxx:"
                     clean_comment = re.sub(r"^[^:]+:\s*", "", raw_comment).strip()
-
-                    # jika kosong → kotor oli
-                    if clean_comment == "":
-                        final_note = "Kotor Oli"
-                    else:
-                        final_note = clean_comment
+                    final_note = clean_comment if clean_comment else "Kotor Oli"
                 else:
-                    # tidak ada komentar
                     final_note = "Kotor Oli"
-
             else:
-                # Untuk semua selain LAIN-LAIN → pakai note mapping
                 final_note = default_note
 
-            # Tambahkan ke merged
-            if merged[reason]["note"] == "":
-                merged[reason]["note"] = final_note
-            else:
-                merged[reason]["note"] += f" + {final_note}"
+            if reason not in merged:
+                merged[reason] = {}
+           
+            if final_note not in merged[reason]:
+                merged[reason][final_note] = 0.0
 
-        reject_list = list(merged.values())
+            merged[reason][final_note] += float(weight_raw)
+
+        reject_list = []
+
+        for reason, notes in merged.items():
+            total_weight = sum(notes.values())
+
+            if len(notes) == 1:
+                # hanya 1 note → tampilkan biasa
+                note_parts = list(notes.keys())
+            else:
+                # lebih dari 1 → tampilkan dengan berat
+                note_parts = [
+                    f"{note} ({round(w, 2)})"
+                    for note, w in notes.items()
+                ]
+
+            reject_list.append({
+                "reason": reason,
+                "weight": round(total_weight, 2),
+                "note": " + ".join(note_parts)
+            })
 
         # ---------------------- FINAL RECORD ----------------------
         record = {
@@ -144,10 +150,23 @@ def extract_excel(file_path, sheet_name, shift, tanggal, shift_head, qc):
             "downtime": downtime_list,
             "reject": reject_list,
             "status": "belum terinput",
-            "note": ""
+            "note": "",
+            "warnings": {}  # Akan diisi oleh anomaly detection
         }
 
         results.append(record)
+
+    # =====================================================
+    # ANOMALY DETECTION - Cek penyimpangan dari model
+    # Ini TIDAK mengubah nilai, hanya menambahkan warnings
+    # =====================================================
+    results = enrich_items_with_warnings(results)
+
+    # =====================================================
+    # UPDATE MODEL - Tambahkan data baru ke model statistik
+    # Agar model semakin pintar dari waktu ke waktu
+    # =====================================================
+    update_model_from_items(results)
 
     # FINAL JSON
     shift_code = "Shift 1" if shift == "S1" else "Shift 2" if shift == "S2" else "Shift 3"
